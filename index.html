@@ -9,37 +9,74 @@
 <link rel="stylesheet" href="assets/styles.css"><script src="assets/app.js" defer></script></head>
 <body class="page-home"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
-  <a class="brand" href="./" aria-label="THE PUG home"><img src="assets/lab-standard.svg" width="694" height="110" alt="THE PUG"></a>
+  <a class="brand" href="./" aria-label="THE PUG home"><img class="flight-brand" src="assets/lab-motion.svg" data-still="assets/lab-standard.svg" width="694" height="110" alt="THE PUG"></a>
   <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
   <nav id="site-nav" aria-label="Main navigation"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="people/">People</a><a href="publications/">Publications</a><a href="awards/">Awards</a><a href="news/">News</a><a href="join/">Join the lab</a></nav>
 </div></header>
-<main id="main"><section class="hero">
-      <div class="backdrop">
-        <img src="assets/airspace.webp" alt="Concept illustration of an electric air taxi in flight above a coastal city." width="1956" height="804" fetchpriority="high">
-        <svg aria-hidden="true" class="flight" viewBox="0 0 1956 804" preserveAspectRatio="none">
-          <defs><linearGradient id="route"><stop stop-color="#adc9f7" stop-opacity="0"/><stop offset=".5" stop-color="#adc9f7"/><stop offset="1" stop-color="#ffffff"/></linearGradient></defs>
-          <path d="M648 832C1007 762 1042 692 1130 610" fill="none" stroke="url(#route)" stroke-width="2.2" stroke-dasharray="9 9"/>
-          <g transform="translate(1000 723)"><circle r="12" fill="#d61e2f" fill-opacity=".18" stroke="#ffb7be" stroke-width="1.6"/><circle r="4" fill="#ffffff"/></g>
-        </svg>
+<main id="main"><section class="airspace" aria-label="Interactive research overview">
+      <div class="sky">
+        <div class="terrain"><img class="field" src="assets/airfield.webp" alt="An electric air taxi and a camera drone above an illustrated coastal airport." width="1774" height="887" fetchpriority="high"></div>
+        <div class="air-routes" aria-hidden="true">
+          <svg viewBox="0 0 1500 700" preserveAspectRatio="none" fill="none">
+            <defs><linearGradient id="trail"><stop stop-color="#b7efff" stop-opacity="0"/><stop offset=".44" stop-color="#dbfaff"/><stop offset="1" stop-color="white" stop-opacity=".45"/></linearGradient></defs>
+            <path class="track" d="M571 460 Q769 428 941 307 T1250 167 Q1415 127 1570 13"/>
+            <path class="track" d="M553 730 C671 535 1250 597 1186 457 S837 447 709 383 Q650 356 761 320"/>
+            <path class="course" d="M525 736 C741 507 1266 589 1197 456 S839 443 709 383"/>
+            <g class="waypoint" transform="translate(1167 517)"><circle r="9"/><circle r="3"/></g>
+            <g class="waypoint" transform="translate(1355 130)"><circle r="9"/><circle r="3"/></g>
+          </svg>
+        </div>
+        <div class="craft taxi" data-subject="mobility"><div><img alt="" width="1320" height="591" fetchpriority="high" src="assets/air-taxi.webp"></div></div>
+        <div class="craft quad" data-subject="drones"><div><img alt="" width="840" height="365" src="assets/quad.webp"></div></div>
+        <div class="tower" data-subject="safety"></div>
+        <div class="pins"><a class="beacon pin-mobility" data-zoom="mobility" href="research/?type=mobility#projects">
+          <span class="cross" aria-hidden="true"></span>Advanced air mobility</a><a class="beacon pin-drones" data-zoom="drones" href="research/?type=drones#projects">
+          <span class="cross" aria-hidden="true"></span>Drone operations</a><a class="beacon pin-safety" data-zoom="safety" href="research/?type=safety#projects">
+          <span class="cross" aria-hidden="true"></span>Airport safety</a></div>
+        <div class="flight-help"><span>Select a marker to explore</span><button type="button" class="motion" aria-label="Pause motion" title="Pause motion" hidden>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path class="stop" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="start" d="M5 2.5 17 10 5 17.5Z"/>
+  </svg></button></div>
       </div>
-      <div class="wrap hero-content"><div class="hero-copy">
-      <p class="kicker">Embry-Riddle Aeronautical University</p><h1>Aviation <span>&amp;</span><br>Low-Altitude<br> Airspace</h1>
-      <p class="lead">At THE PUG, we study how pilots, controllers, and drone crews plan safe flights when weather, traffic, and information change.</p>
-      <div class="buttons"><a href="research/" class="button primary">Explore research</a>
-      <a href="people/" class="button secondary">Meet the team</a></div></div>
-      <details class="callout"><summary><span>Advanced Air Mobility</span></summary>
-        <div><h2>Electric air taxis</h2><p>This concept aircraft takes off and lands vertically. We study how aircraft like it could operate near existing flight paths.</p><a class="link" href="research/#advanced-air-mobility">Explore AAM research</a></div>
-      </details></div>
+      <div class="wrap flight-text"><div class="flight-copy">
+        <div class="opening"><p class="kicker">Embry-Riddle Aeronautical University</p><h1>Aviation <span>&amp;</span><br> Low-Altitude<br> Airspace</h1>
+          <p class="lead">At THE PUG, we study how pilots, controllers, and drone crews plan safe flights when weather, traffic, and information change.</p>
+          <div class="buttons"><a href="research/" class="button primary">Explore research</a>
+          <a href="people/" class="button secondary">Meet the team</a></div>
+        </div>
+        <section class="closeup" id="view-mobility" hidden aria-labelledby="name-mobility">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-mobility">Advanced air mobility</h2><p class="lead">We use flight tracks to study how air taxis could share busy routes. On the ground, we examine how aircraft noise affects nearby communities.</p>
+          <ul aria-label="Research topics"><li><a href="research/#advanced-air-mobility">Air taxi routes and landing sites</a></li><li><a href="research/#aircraft-noise">Aircraft noise and communities</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous research area"></button>
+            <span>01 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next research area"></button></div>
+        </section><section class="closeup" id="view-drones" hidden aria-labelledby="name-drones">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-drones">Drone operations</h2><p class="lead">We study how drone crews can search for survivors alongside rescue helicopters and how well cameras can spot small drones near airports.</p>
+          <ul aria-label="Research topics"><li><a href="research/#uas-emergency-response">Drones in disaster response</a></li><li><a href="research/#drone-detection">Drone detection at airports</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous research area"></button>
+            <span>02 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next research area"></button></div>
+        </section><section class="closeup" id="view-safety" hidden aria-labelledby="name-safety">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-safety">Airport safety</h2><p class="lead">We compare radio calls with flight tracks to see when aircraft movements differ from instructions. We also study how airport teams recognize and report risks.</p>
+          <ul aria-label="Research topics"><li><a href="research/#atc-speech-adsb">Pilot–controller communications and flight tracks</a></li><li><a href="research/#airport-safety-culture">Airport safety culture</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous research area"></button>
+            <span>03 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next research area"></button></div>
+        </section>
+      </div></div>
     </section>
     <section class="band intro" id="areas"><div class="wrap">
       <div class="section-heading"><h2>Research areas</h2><a class="link" href="research/">View all research</a></div>
       <div class="areas"><article class="area"><a href="research/?type=mobility#projects">
               <div class="photo"><img src="assets/vertiport.webp" alt="Concept illustration of an electric air taxi on a rooftop vertiport." loading="lazy" width="1774" height="887"></div><h3>Advanced air mobility</h3></a>
-              <p>Where can air taxis fly as weather, traffic, and noise exposure change?</p></article><article class="area"><a href="research/?type=drones#projects">
+              <ul><li><a href="research/#advanced-air-mobility">Air taxi routes and landing sites</a></li><li><a href="research/#aircraft-noise">Aircraft noise and communities</a></li></ul></article><article class="area"><a href="research/?type=drones#projects">
               <div class="photo"><img src="assets/rescue.webp" alt="Illustration of a camera drone flying over a coastal wetland." loading="lazy" width="1774" height="887"></div><h3>Drone operations</h3></a>
-              <p>How can crews coordinate drones with other aircraft near airports and disaster sites?</p></article><article class="area"><a href="research/?type=safety#projects">
+              <ul><li><a href="research/#uas-emergency-response">Drones in disaster response</a></li><li><a href="research/#drone-detection">Drone detection at airports</a></li></ul></article><article class="area"><a href="research/?type=safety#projects">
               <div class="photo"><img src="assets/tower.webp" alt="Illustration of an airport control tower overlooking taxiways and a runway." loading="lazy" width="1774" height="887"></div><h3>Airport safety</h3></a>
-              <p>How can flight tracks, radio calls, and employee reports help airports spot risks earlier?</p></article></div>
+              <ul><li><a href="research/#atc-speech-adsb">Pilot–controller communications and flight tracks</a></li><li><a href="research/#airport-safety-culture">Airport safety culture</a></li></ul></article></div>
     </div></section>
     <section class="study band" aria-labelledby="study-title"><div class="wrap study-grid">
       <div><p class="kicker">Research spotlight</p>
@@ -124,5 +161,5 @@
  <div><a class="brand" href="./"><img src="assets/lab-reverse.svg" alt="THE PUG" width="694" height="110"></a><p>Planning under Uncertainty Group</p></div>
  <div><p>School of Graduate Studies<br>College of Aviation<br>Embry-Riddle Aeronautical University<br>Daytona Beach, Florida</p></div>
  <nav aria-label="Footer navigation"><a href="./" aria-current="page">Home</a><a href="research/">Research</a><a href="people/">People</a><a href="publications/">Publications</a><a href="awards/">Awards</a><a href="news/">News</a><a href="join/">Join the lab</a></nav></div>
- <div class="fine"><span>© 2026 THE PUG</span><span>Records checked December 15, 2026</span><span>Aircraft and airport scenes are AI-generated illustrations.</span></div>
+ <div class="fine"><span>© 2026 THE PUG</span><span>Records checked December 15, 2026</span><span>Aviation scenes use 3D models and AI-generated illustrations.</span></div>
 </div></footer></body></html>
