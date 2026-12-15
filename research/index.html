@@ -13,10 +13,66 @@
   <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
   <nav id="site-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../research/" aria-current="page">Research</a><a href="../people/">People</a><a href="../publications/">Publications</a><a href="../awards/">Awards</a><a href="../news/">News</a><a href="../join/">Join the lab</a></nav>
 </div></header>
-<main id="main"><section class="masthead">
-      <img class="mast-image" src="../assets/airspace.webp" alt="" fetchpriority="high">
-      <div class="wrap"><p class="kicker">THE PUG</p><h1>Research</h1>
-      <p class="lead">Explore six research questions through publications and presentations by Dr. Chuyang Yang, his collaborators, and our students.</p></div></section>
+<main id="main"><section class="airspace exhibit gallery-research" aria-label="Explore research">
+      <div class="sky">
+        <div class="weather"><img class="field" src="../assets/sky.webp" width="1850" height="712" fetchpriority="high" alt=""></div>
+        <div class="stage">
+          <div class="globe" aria-hidden="true">
+            <div class="orbit"><i></i><i></i><i></i></div>
+            <div class="orbit secondary-orbit"><i></i><i></i></div>
+          </div>
+          <div class="model item-0" data-subject="mobility"><div class="rig">
+            <span class="ground-light" aria-hidden="true"></span>
+            <img draggable="false" src="../assets/air-taxi.webp" alt="" fetchpriority="high">
+        </div></div><div class="model item-1" data-subject="drones"><div class="rig">
+            <span class="ground-light" aria-hidden="true"></span>
+            <img draggable="false" src="../assets/quad.webp" alt="" fetchpriority="high">
+        </div></div><div class="model item-2" data-subject="safety"><div class="rig">
+            <span class="ground-light" aria-hidden="true"></span>
+            <img draggable="false" src="../assets/airfield-tower.webp" alt="" fetchpriority="high">
+        </div></div>
+          <div class="pins"><a class="beacon item-0" data-zoom="mobility" href="#advanced-air-mobility">
+          <span class="cross" aria-hidden="true"></span>Air mobility</a><a class="beacon item-1" data-zoom="drones" href="#uas-emergency-response">
+          <span class="cross" aria-hidden="true"></span>Drones</a><a class="beacon item-2" data-zoom="safety" href="#atc-speech-adsb">
+          <span class="cross" aria-hidden="true"></span>Airport safety</a></div>
+        </div>
+        <div class="flight-help"><span>Select a marker to explore</span><button type="button" class="motion" aria-label="Pause motion" title="Pause motion" hidden>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path class="stop" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="start" d="M5 2.5 17 10 5 17.5Z"/>
+  </svg></button></div>
+      </div>
+      <div class="wrap flight-text"><div class="flight-copy">
+        <div class="opening"><p class="kicker">Planning under Uncertainty Group</p><h1>Research</h1>
+          <p class="lead">How can air taxis, drones, and crewed aircraft share the same sky? Explore the questions we study and the papers and presentations behind them.</p>
+          <div class="buttons"><a href="?type=all#projects" class="button primary browse">Explore all topics</a></div>
+        </div>
+        <section class="closeup" id="view-mobility" hidden aria-labelledby="name-mobility">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-mobility">Advanced air mobility</h2>
+          <p class="lead">Where can air taxis fly as weather, traffic, and noise exposure change?</p>
+          <ul><li><a href="#advanced-air-mobility">Air taxi routes and landing sites</a></li><li><a href="#aircraft-noise">Aircraft noise and communities</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous topic"></button>
+            <span>01 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next topic"></button></div>
+        </section><section class="closeup" id="view-drones" hidden aria-labelledby="name-drones">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-drones">Drone operations</h2>
+          <p class="lead">How can crews coordinate drones with other aircraft near airports and disaster sites?</p>
+          <ul><li><a href="#uas-emergency-response">Drones in disaster response</a></li><li><a href="#drone-detection">Drone detection at airports</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous topic"></button>
+            <span>02 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next topic"></button></div>
+        </section><section class="closeup" id="view-safety" hidden aria-labelledby="name-safety">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-safety">Airport safety</h2>
+          <p class="lead">How can flight tracks, radio calls, and employee reports help airports spot risks earlier?</p>
+          <ul><li><a href="#atc-speech-adsb">Pilot–controller communications and flight tracks</a></li><li><a href="#airport-safety-culture">Airport safety culture</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous topic"></button>
+            <span>03 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next topic"></button></div>
+        </section>
+      </div></div>
+    </section>
       <div class="wrap band listing" id="projects" data-filter-container><div class="filters" role="group" aria-label="Filter by research area"><button type="button" data-filter="all" aria-pressed="true">All areas</button><button type="button" data-filter="mobility" aria-pressed="false">Advanced air mobility</button><button type="button" data-filter="drones" aria-pressed="false">Drone operations</button><button type="button" data-filter="safety" aria-pressed="false">Airport safety</button></div><p class="filter-status sr-only" role="status"></p>
       <article class="project" id="advanced-air-mobility" data-theme="mobility">
         <div><div class="photo"><img src="../assets/vertiport.webp" alt="Concept illustration of an electric air taxi on a rooftop vertiport." loading="lazy" width="1774" height="887"></div><p class="label">Advanced air mobility</p>
@@ -46,8 +102,5 @@
  <div><a class="brand" href="../"><img src="../assets/lab-reverse.svg" alt="THE PUG" width="694" height="110"></a><p>Planning under Uncertainty Group</p></div>
  <div><p>School of Graduate Studies<br>College of Aviation<br>Embry-Riddle Aeronautical University<br>Daytona Beach, Florida</p></div>
  <nav aria-label="Footer navigation"><a href="../">Home</a><a href="../research/" aria-current="page">Research</a><a href="../people/">People</a><a href="../publications/">Publications</a><a href="../awards/">Awards</a><a href="../news/">News</a><a href="../join/">Join the lab</a></nav></div>
- <div class="fine"><button type="button" class="motion" aria-label="Pause motion" title="Pause motion" hidden>
-  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-    <path class="stop" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="start" d="M5 2.5 17 10 5 17.5Z"/>
-  </svg></button><span>© 2026 THE PUG</span><span>Records checked December 15, 2026</span><span>Aviation scenes use 3D models and AI-generated illustrations.</span></div>
+ <div class="fine"><span>© 2026 THE PUG</span><span>Records checked December 15, 2026</span><span>Aviation scenes use 3D models and AI-generated illustrations.</span></div>
 </div></footer></body></html>

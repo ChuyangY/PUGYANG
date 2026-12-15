@@ -43,9 +43,7 @@ document.documentElement.classList.add('js');
     const empty = container.querySelector('.empty');
     const count = container.querySelector('[data-count]');
     const status = container.querySelector('.filter-status');
-    const url = new URL(location.href);
-    const current = url.searchParams.get('type');
-    let type = controls.find(el => el.dataset.filter === current)?.dataset.filter || 'all';
+    let type = 'all';
     const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const titles = search ? entries.map(row => {
       if (row.classList.contains('entry')) {
@@ -58,11 +56,15 @@ document.documentElement.classList.add('js');
       record.querySelector('.work-image')?.remove();
       return normalize(record.textContent.replace('(opens a new tab)', ''));
     }) : [];
-    if (member) {
-      member.value = url.searchParams.get('member') || '';
-      if (member.selectedIndex < 0) member.value = '';
+    function readSelection(url) {
+      type = controls.find(el => el.dataset.filter === url.searchParams.get('type'))?.dataset.filter || 'all';
+      if (member) {
+        member.value = url.searchParams.get('member') || '';
+        if (member.selectedIndex < 0) member.value = '';
+      }
+      if (search) search.value = url.searchParams.get('q') || '';
     }
-    if (search) search.value = url.searchParams.get('q') || '';
+    readSelection(new URL(location.href));
 
     function apply(updateUrl = true) {
       const key = member?.value || '';
@@ -108,22 +110,40 @@ document.documentElement.classList.add('js');
       apply();
       (member || !search ? controls[0] : search).focus();
     });
-    function revealCitation() {
-      if (!search || !location.hash.startsWith('#work-')) return;
+    // A link from the gallery can point into a previously filtered list.
+    function revealEntry() {
+      if (!location.hash) return;
       const target = document.getElementById(location.hash.slice(1));
       if (!target?.hidden || !entries.includes(target)) return;
-      search.value = '';
+      if (search) search.value = '';
+      if (member) member.value = '';
       type = 'all';
       apply();
-      target.scrollIntoView({block: 'start'});
+      target.scrollIntoView({block:'start'});
     }
-    apply(false);
-    revealCitation();
-    window.addEventListener('hashchange', revealCitation);
-    window.addEventListener('pageshow', () => {
+    const gallery = document.querySelector('.exhibit');
+    gallery?.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="?"]');
+      if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const dest = new URL(link.href);
+      if (dest.hash !== '#' + container.id || !/^https?:$/.test(dest.protocol)) return;
+      event.preventDefault();
+      readSelection(dest);
       apply(false);
-      revealCitation();
+      history.pushState(null, '', dest);
+      container.tabIndex = -1;
+      container.focus({preventScroll:true});
+      container.scrollIntoView({block:'start',behavior:document.documentElement.classList.contains('still') ? 'instant':'smooth'});
     });
+    function restore() {
+      readSelection(new URL(location.href));
+      apply(false);
+      revealEntry();
+    }
+    restore();
+    window.addEventListener('hashchange', revealEntry);
+    window.addEventListener('popstate', restore);
+    window.addEventListener('pageshow', restore);
   });
 })();
 
@@ -142,15 +162,6 @@ document.documentElement.classList.add('js');
       }
     }));
   }
-  const revealProject = () => {
-    const target = document.getElementById(location.hash.slice(1));
-    if (target && target.hidden && target.matches('.project')) {
-      target.closest('[data-filter-container]').querySelector('[data-filter=all]').click();
-      target.scrollIntoView();
-    }
-  };
-  window.addEventListener('hashchange', revealProject);
-  window.addEventListener('pageshow', revealProject);
 })();
 
 /* Keep the image itself accessible as a normal link with scripts off. */
@@ -229,6 +240,7 @@ document.documentElement.classList.add('js');
   const map = scene.querySelector('.sky');
   const pins = [...scene.querySelectorAll('[data-zoom]')];
   const panels = pins.map(pin => document.getElementById('view-' + pin.dataset.zoom));
+  const models = [...scene.querySelectorAll('.model')];
   const opening = scene.querySelector('.opening');
   const pinGroup = scene.querySelector('.pins');
   const focus = element => element.focus({preventScroll:true});
@@ -241,15 +253,25 @@ document.documentElement.classList.add('js');
     restoreCamera();
     scene.dataset.active = key;
     scene.classList.toggle('zoom', zoomed);
+    models.forEach(model => {
+      model.classList.toggle('selected', model.dataset.subject === key);
+      model.classList.remove('highlight');
+    });
     scene.removeAttribute('data-hover');
     pinGroup.inert = zoomed;
-    pins.forEach((pin, i) => pin.setAttribute('aria-expanded',String(i === index)));
+    if (!zoomed) pinGroup.removeAttribute('aria-hidden');
+    scene.querySelector('.flight-help span')?.setAttribute('aria-hidden', String(zoomed));
+    pins.forEach((pin, i) => {
+      pin.setAttribute('aria-expanded',String(i === index));
+      pin.classList.remove('highlight');
+    });
     opening.hidden = zoomed;
     panels.forEach((panel, i) => { panel.hidden = i !== index; });
     if (zoomed) {
       const next = panels[index];
       const target = step ? next.querySelector('[data-step="' + step + '"]') : next.querySelector('h2');
       focus(target);
+      pinGroup.setAttribute('aria-hidden','true');
       if (step) live.textContent = next.querySelector('h2').textContent;
       if (narrow.matches && !step && scene.getBoundingClientRect().top < -36)
         scene.scrollIntoView({block:'start',behavior:paused?'instant':'smooth'});
@@ -298,13 +320,40 @@ document.documentElement.classList.add('js');
     const index = pins.findIndex(pin => pin.dataset.zoom === object.dataset.subject);
     if (index < 0) continue;
     object.addEventListener('click', () => { if (active < 0) select(index); });
-    for (const el of [object, pins[index]]) {
+    const pin = pins[index];
+    function lift(on) {
+      if (active !== -1) return;
+      object.classList.toggle('highlight',on);
+      pin.classList.toggle('highlight',on);
+    }
+    pin.addEventListener('focus',() => lift(pin.matches(':focus-visible')));
+    pin.addEventListener('blur',() => lift(false));
+    for (const el of [object, pin]) {
       el.addEventListener('pointerenter', () => {
+        lift(true);
         if (active < 0) scene.dataset.hover = object.dataset.subject;
       });
-      el.addEventListener('pointerleave', () => scene.removeAttribute('data-hover'));
+      el.addEventListener('pointerleave', () => {
+        lift(false);
+        scene.removeAttribute('data-hover');
+      });
     }
   }
+  // A horizontal swipe on the enlarged artwork steps through topics.
+  let touch = null;
+  map.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'touch' || active < 0 || event.target.closest('button')) return;
+    touch = {id:event.pointerId, x:event.clientX, y:event.clientY};
+  });
+  map.addEventListener('pointercancel', () => { touch = null; });
+  map.addEventListener('pointerup', event => {
+    if (!touch || active < 0 || touch.id !== event.pointerId) return;
+    const dx = event.clientX - touch.x, dy = event.clientY - touch.y;
+    touch = null;
+    if (Math.abs(dx) > 54 && Math.abs(dx) > 1.6 * Math.abs(dy)) {
+      select((active + (dx > 0 ? -1 : 1) + pins.length) % pins.length);
+    }
+  });
   // Pointer displacement is scaled independently at each distance from the camera.
   let frame = null;
   scene.addEventListener('pointermove',event => {

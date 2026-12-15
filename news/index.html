@@ -13,10 +13,66 @@
   <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="Open navigation"><span></span><span></span><span></span></button>
   <nav id="site-nav" aria-label="Main navigation"><a href="../">Home</a><a href="../research/">Research</a><a href="../people/">People</a><a href="../publications/">Publications</a><a href="../awards/">Awards</a><a href="../news/" aria-current="page">News</a><a href="../join/">Join the lab</a></nav>
 </div></header>
-<main id="main"><section class="masthead">
-      <img class="mast-image" src="../assets/vertiport.webp" alt="" fetchpriority="high">
-      <div class="wrap"><p class="kicker">THE PUG</p><h1>Lab news</h1>
-      <p class="lead">See which papers were accepted or published, who is presenting, and when to find the team at conferences.</p><a class="mast-link" href="#papers">Paper updates</a><a class="mast-link" href="#conferences">Conference calendar</a></div></section><section class="wrap meeting-section" id="conferences">
+<main id="main"><section class="airspace exhibit gallery-news" aria-label="Explore lab news">
+      <div class="sky">
+        <div class="weather"><img class="field" src="../assets/sky.webp" width="1850" height="712" fetchpriority="high" alt=""></div>
+        <div class="stage">
+          <div class="globe" aria-hidden="true">
+            <div class="orbit"><i></i><i></i><i></i></div>
+            <div class="orbit secondary-orbit"><i></i><i></i></div>
+          </div>
+          <div class="model item-0" data-subject="calendar"><div class="rig">
+            <span class="ground-light" aria-hidden="true"></span>
+            <img draggable="false" src="../assets/calendar.webp" alt="" fetchpriority="high">
+        </div></div><div class="model item-1" data-subject="papers"><div class="rig">
+            <span class="ground-light" aria-hidden="true"></span>
+            <img draggable="false" src="../assets/paperflight.webp" alt="" fetchpriority="high">
+        </div></div><div class="model item-2" data-subject="announcements"><div class="rig">
+            <span class="ground-light" aria-hidden="true"></span>
+            <img draggable="false" src="../assets/broadcast.webp" alt="" fetchpriority="high">
+        </div></div>
+          <div class="pins"><a class="beacon item-0" data-zoom="calendar" href="#trb-2027">
+          <span class="cross" aria-hidden="true"></span>Conferences</a><a class="beacon item-1" data-zoom="papers" href="?type=published#papers">
+          <span class="cross" aria-hidden="true"></span>Papers</a><a class="beacon item-2" data-zoom="announcements" href="#update-2026-08-17-airport-safety-culture-project-begins">
+          <span class="cross" aria-hidden="true"></span>Lab updates</a></div>
+        </div>
+        <div class="flight-help"><span>Select a marker to explore</span><button type="button" class="motion" aria-label="Pause motion" title="Pause motion" hidden>
+  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+    <path class="stop" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="start" d="M5 2.5 17 10 5 17.5Z"/>
+  </svg></button></div>
+      </div>
+      <div class="wrap flight-text"><div class="flight-copy">
+        <div class="opening"><p class="kicker">Planning under Uncertainty Group</p><h1>Lab news</h1>
+          <p class="lead">Follow new papers from acceptance to publication and find out where and when our researchers will present their work.</p>
+          <div class="buttons"><a href="?type=all#papers" class="button primary browse">See the latest updates</a></div>
+        </div>
+        <section class="closeup" id="view-calendar" hidden aria-labelledby="name-calendar">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-calendar">Conferences</h2>
+          <p class="lead">The 106th TRB Annual Meeting takes place in Washington, D.C. on January 10–14, 2027.</p>
+          <ul><li><a href="#trb-2027">See presenters and dates</a></li><li><a href="#past-events">Past events</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous topic"></button>
+            <span>01 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next topic"></button></div>
+        </section><section class="closeup" id="view-papers" hidden aria-labelledby="name-papers">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-papers">Paper updates</h2>
+          <p class="lead">Follow publication milestones as papers are accepted, published, or shared as preprints.</p>
+          <ul><li><a href="?type=published#papers">Published papers (25)</a></li><li><a href="?type=accepted#papers">Acceptances (3)</a></li><li><a href="?type=posted#papers">Preprints (2)</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous topic"></button>
+            <span>02 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next topic"></button></div>
+        </section><section class="closeup" id="view-announcements" hidden aria-labelledby="name-announcements">
+          <button class="overview" type="button"><span aria-hidden="true"></span>Back to overview</button>
+          <h2 tabindex="-1" id="name-announcements">Lab updates</h2>
+          <p class="lead">Read about our projects and the partners working with us on aviation safety and emergency response.</p>
+          <ul><li><a href="#update-2026-08-17-airport-safety-culture-project-begins">Airport safety culture project begins</a></li><li><a href="#update-2025-05-08-embry-riddle-joins-first-responder-drone-training-effort">Embry-Riddle joins first responder drone training effort</a></li></ul>
+          <div class="cycle"><button type="button" data-step="-1" aria-label="Previous topic"></button>
+            <span>03 &nbsp;/&nbsp; 03</span>
+            <button type="button" data-step="1" aria-label="Next topic"></button></div>
+        </section>
+      </div></div>
+    </section><section class="wrap meeting-section" id="conferences">
           <div class="section-heading"><h2>Conference calendar</h2>
           <a class="link" href="#past-events">Past events</a></div><article class="meeting" id="trb-2027"><div class="meeting-heading">
         
@@ -130,7 +186,7 @@
       <figcaption><span class="image-category">AI illustration</span><span class="image-description">A camera viewfinder framing a small drone near an airport control tower.</span><span class="image-credit">Original AI illustration for THE PUG</span></figcaption>
     </figure>
           <div class="story-copy"><div class="dateline"><time datetime="2026-09-25">September 25, 2026</time>
-          <span>Published</span></div><h3><a class="story-link" href="https://doi.org/10.1016/j.eswa.2026.132795" target="_blank" rel="noopener noreferrer">A fuzzy, expert-weighted multi-criteria evaluation of optical datasets for machine learning-based drone detection at airports<span class="sr-only"> (opens a new tab)</span></a></h3><p>Joel Samu, Chuyang Yang, Chenyu Huang, Ryan Wallace</p><p class="news-venue">Expert Systems with Applications, 327, 132795</p><p class="news-note">Joel Samu led a study with Chuyang Yang, Chenyu Huang, and Ryan Wallace that compared the strengths and limitations of image datasets for drone detection.</p></div></article><article class="news-item" data-theme="lab">
+          <span>Published</span></div><h3><a class="story-link" href="https://doi.org/10.1016/j.eswa.2026.132795" target="_blank" rel="noopener noreferrer">A fuzzy, expert-weighted multi-criteria evaluation of optical datasets for machine learning-based drone detection at airports<span class="sr-only"> (opens a new tab)</span></a></h3><p>Joel Samu, Chuyang Yang, Chenyu Huang, Ryan Wallace</p><p class="news-venue">Expert Systems with Applications, 327, 132795</p><p class="news-note">Joel Samu led a study with Chuyang Yang, Chenyu Huang, and Ryan Wallace that compared the strengths and limitations of image datasets for drone detection.</p></div></article><article class="news-item" id="update-2026-08-17-airport-safety-culture-project-begins" data-theme="lab">
           <figure class="work-image work-art" data-image="ramp-culture">
       <a class="enlarge" href="../assets/work/ramp-culture.webp" data-title="Airport safety culture project begins" aria-label="Enlarge image for Airport safety culture project begins">
         <img src="../assets/work/ramp-culture.webp" width="498" height="242" loading="lazy" decoding="async" alt="Illustration. Two airport workers discussing operations on the ramp.">
@@ -256,7 +312,7 @@
       <figcaption><span class="image-category">AI illustration</span><span class="image-description">A controller monitoring traffic on several displays.</span><span class="image-credit">Original AI illustration for THE PUG</span></figcaption>
     </figure>
           <div class="story-copy"><div class="dateline"><time datetime="2025-09">September 2025</time>
-          <span>Published</span></div><h3><a class="story-link" href="https://doi.org/10.1016/j.trip.2025.101627" target="_blank" rel="noopener noreferrer">Assessing the role of emotional intelligence in risk behavior across safety critical environments: A systematic review<span class="sr-only"> (opens a new tab)</span></a></h3><p>Joel Samu, Chuyang Yang, Scott R. Winter</p><p class="news-venue">Transportation Research Interdisciplinary Perspectives, 33, 101627</p></div></article><article class="news-item" data-theme="lab">
+          <span>Published</span></div><h3><a class="story-link" href="https://doi.org/10.1016/j.trip.2025.101627" target="_blank" rel="noopener noreferrer">Assessing the role of emotional intelligence in risk behavior across safety critical environments: A systematic review<span class="sr-only"> (opens a new tab)</span></a></h3><p>Joel Samu, Chuyang Yang, Scott R. Winter</p><p class="news-venue">Transportation Research Interdisciplinary Perspectives, 33, 101627</p></div></article><article class="news-item" id="update-2025-05-08-embry-riddle-joins-first-responder-drone-training-effort" data-theme="lab">
           <figure class="work-image work-art" data-image="disaster-drone">
       <a class="enlarge" href="../assets/work/disaster-drone.webp" data-title="Embry-Riddle joins first responder drone training effort" aria-label="Enlarge image for Embry-Riddle joins first responder drone training effort">
         <img src="../assets/work/disaster-drone.webp" width="498" height="242" loading="lazy" decoding="async" alt="Illustration of an emergency responder flying a drone over a flooded neighborhood.">
@@ -385,8 +441,5 @@
  <div><a class="brand" href="../"><img src="../assets/lab-reverse.svg" alt="THE PUG" width="694" height="110"></a><p>Planning under Uncertainty Group</p></div>
  <div><p>School of Graduate Studies<br>College of Aviation<br>Embry-Riddle Aeronautical University<br>Daytona Beach, Florida</p></div>
  <nav aria-label="Footer navigation"><a href="../">Home</a><a href="../research/">Research</a><a href="../people/">People</a><a href="../publications/">Publications</a><a href="../awards/">Awards</a><a href="../news/" aria-current="page">News</a><a href="../join/">Join the lab</a></nav></div>
- <div class="fine"><button type="button" class="motion" aria-label="Pause motion" title="Pause motion" hidden>
-  <svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-    <path class="stop" d="M5 3h3.5v14H5zm6.5 0H15v14h-3.5z"/><path class="start" d="M5 2.5 17 10 5 17.5Z"/>
-  </svg></button><span>© 2026 THE PUG</span><span>Records checked December 15, 2026</span><span>Aviation scenes use 3D models and AI-generated illustrations.</span></div>
+ <div class="fine"><span>© 2026 THE PUG</span><span>Records checked December 15, 2026</span><span>Aviation scenes use 3D models and AI-generated illustrations.</span></div>
 </div></footer></body></html>
