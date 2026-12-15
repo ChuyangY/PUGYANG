@@ -1,0 +1,33 @@
+name: Verify university advisor portraits
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'assets/advisors.css'
+      - '.github/workflows/check-public.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify the linked university portraits
+        run: |
+          python3 - <<'PY'
+          import pathlib, re, urllib.request, concurrent.futures
+          page=pathlib.Path('people/index.html').read_text()
+          photos=re.findall('<img src="(https://(?:webforms.erau.edu|www.unomaha.edu)/[^"]+)"',page)
+          assert len(set(photos))==3
+          def check(url):
+              with urllib.request.urlopen(url,timeout=18) as r:
+                  data=r.read(5000000)
+                  print(url.split('/')[-1],r.status,r.headers.get_content_type(),len(data),flush=True)
+                  assert data.startswith(bytes.fromhex("ffd8ff")) and len(data)>1500
+          with concurrent.futures.ThreadPoolExecutor(3) as pool:
+              list(pool.map(check,photos))
+          PY
