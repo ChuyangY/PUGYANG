@@ -1,0 +1,47 @@
+name: Worldwide visits
+on:
+  schedule:
+    - cron: '19 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/visits.yml'
+      - 'analytics/*.mjs'
+      - 'assets/visits.js'
+permissions:
+  contents: write
+concurrency:
+  group: pug-visits
+  cancel-in-progress: false
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify aggregate counter access without recording traffic
+        run: |
+          node --input-type=module <<'JS'
+          const r = await fetch('https://abacus.jasoncameron.dev/get/chuyangy.github.io/pugyang-v1-20261215-na', {signal:AbortSignal.timeout(15000)});
+          const result = await r.json();
+          if (!(r.ok && Number.isSafeInteger(result.value) || r.status === 404 && result.error === 'Key not found')) throw Error('Counter read failed: '+r.status);
+          console.log('Read-only endpoint available.');
+          JS
+      - name: Rebuild the visit archive and Excel workbook
+        if: hashFiles('analytics/refresh.mjs') != ''
+        run: |
+          node analytics/refresh.mjs
+          python3 -m zipfile -t analytics/Worldwide-visits.xlsx
+          python3 - <<'PY'
+          import zipfile, xml.etree.ElementTree as ET
+          with zipfile.ZipFile('analytics/Worldwide-visits.xlsx') as f:
+              for path in f.namelist():
+                  ET.fromstring(f.read(path))
+          PY
+          git add -- analytics/daily.json analytics/Worldwide-visits.xlsx
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh THE PUG regional visit totals and Excel workbook"
+          git push origin HEAD:main
