@@ -2,165 +2,324 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' https://chuyangy.github.io; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: https://chuyangy.github.io; font-src 'self' data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
 <title>Email signature | THE PUG</title>
 <link rel="icon" href="../assets/favicon.svg">
 <style>
 @font-face{font-family:DM;src:url('../assets/fonts/DMSans_400Regular.woff') format('woff');font-display:swap}
 @font-face{font-family:DM;src:url('../assets/fonts/DMSans_700Bold.woff') format('woff');font-weight:700;font-display:swap}
 @font-face{font-family:Manrope;src:url('../assets/fonts/Manrope_700Bold.woff') format('woff');font-weight:700;font-display:swap}
-:root{--navy:#00285b;--blue:#03539e;--red:#cc172b;--light:#f0f5fb;--line:#ccdbea;--muted:#4b6076}
+:root{--navy:#00285b;--blue:#03539e;--red:#c51d30;--muted:#475f78;--line:#ccdaea;--ice:#f0f5fb;--pale:#e1ecfa}
 *{box-sizing:border-box}
 body{margin:0;background:#fff;color:var(--navy);font:16px/1.5 DM,Arial,sans-serif}
-a{color:var(--blue);text-underline-offset:.2em}
-header,main,footer{width:min(1090px,91vw);margin:auto}
-header,footer,.actions{display:flex;align-items:center;justify-content:space-between;gap:18px}
-header,footer{font-size:15px;padding:24px 0}
-header{border-bottom:1px solid var(--line);font-weight:700}
-header img{width:min(210px,45vw);display:block}
-header a{text-decoration:none}
-header a:hover{text-decoration:underline}
-main{padding:42px 0 28px}
-h1,h2,h3,p{margin:0}
-h1,h2,h3{font-family:Manrope,Arial,sans-serif;line-height:1.17;letter-spacing:-.035em}
-h1{font-size:clamp(34px,4.7vw,56px)}
-h2{font-size:24px}
-h3{font-size:18px}
-.kicker{display:flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.12em;font-weight:700;text-transform:uppercase;color:var(--blue);margin-bottom:10px}
-.kicker:before{content:'';width:28px;height:3px;background:var(--red)}
-.layout{display:grid;grid-template-columns:minmax(280px, .85fr) minmax(452px,1.32fr);align-items:start;gap:clamp(28px,5vw,72px);margin-top:33px}
-.panel{background:var(--light);padding:clamp(20px,2.8vw,36px);border-radius:16px;min-width:0}
-label{display:block;font-weight:700;font-size:15px}
-label+label,datalist+label{margin-top:14px}
-label span{color:var(--muted);font-size:14px;font-weight:400}
-input:not([type=radio]){display:block;margin:4px 0 0;width:100%;font:400 16px/1.35 DM,Arial,sans-serif;padding:11px 12px;border:1px solid #9bafc3;border-radius:6px;background:white;color:var(--navy)}
+header,main,footer{width:min(1150px,91vw);margin:auto}
+header,footer,.bar,.row{display:flex;justify-content:space-between;align-items:center;gap:1rem}
+header,footer{padding:23px 0;border-bottom:1px solid var(--line);font-size:.96rem}
+header img{width:min(202px,46vw);display:block}
+a{color:var(--blue);text-underline-offset:.22em}
+header a,footer a{font-weight:700;text-decoration:none}
+header a:hover,footer a:hover{text-decoration:underline}
+main{padding:35px 0 42px}
+h1,h2,p{margin:0}
+h1,h2{font:700 1.4rem/1.2 Manrope,Arial,sans-serif;letter-spacing:-.035em}
+h1{font-size:clamp(2.15rem,4vw,3.05rem);letter-spacing:-.045em}
+.lead{font-size:1.03rem;margin-top:.55rem;color:var(--muted)}
+.kicker{display:flex;align-items:center;gap:.7rem;text-transform:uppercase;font-size:.78rem;letter-spacing:.13em;font-weight:700;color:var(--blue);margin:0 0 .54rem}
+.kicker:before{content:"";width:30px;height:3px;background:var(--red)}
+.grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.23fr);gap:clamp(25px,4.6vw,68px);align-items:start;margin-top:30px}
+.editor{padding-top:6px}
+.editor h2{font-size:1.31rem}
+.fields{display:grid;gap:.91rem}
+.pair{display:grid;grid-template-columns:1.3fr 1fr;gap:.85rem}
+label{display:block;font-size:.93rem;line-height:1.3;font-weight:700;min-width:0}
+label span,.muted{font-size:.86rem;font-weight:400;color:var(--muted)}
+input:not([type=radio]){display:block;width:100%;min-width:0;margin-top:5px;min-height:43px;padding:.58rem .77rem;font:400 1rem/1.32 DM,Arial,sans-serif;border-radius:6px;background:#fff;border:1px solid #99afc8;color:var(--navy)}
+input::placeholder{color:#64768a;opacity:1}
 input:focus{border-color:var(--blue)}
-:focus-visible{outline:3px solid #1784dd;outline-offset:3px}
-.hint,footer{color:var(--muted);font-size:14px}
-.hint{margin-top:13px}
-.preview-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.formats{display:inline-flex;align-items:stretch;margin:0;min-width:0;padding:3px;border:1px solid #a8bed6;border-radius:9px;background:white}
-.formats legend,.formats input{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
-.formats label{display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:6px;min-height:38px;padding:6px 12px;font-size:14px;color:var(--blue)}
-.formats input:checked+label{background:var(--blue);color:white}
-.formats input:focus-visible+label{outline:3px solid var(--navy);outline-offset:2px}
-@media(forced-colors:active){.formats input:checked+label{outline:2px solid Highlight;text-decoration:underline}}
-#sample{margin:18px 0 22px;background:white;border:1px solid var(--line);border-radius:9px;padding:30px 22px;min-height:165px;display:flex;align-items:center;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #1379c8;outline-offset:3px}
+.editor .bar{margin-bottom:1.1rem}
+.tips{font-size:.9rem;color:var(--muted);padding:.8rem 0 .25rem;display:flex;align-items:flex-start;gap:.47rem}
+.tips svg{flex-shrink:0;margin-top:.12rem}
+.extras{border-bottom:1px solid var(--line);margin-top:1.1rem}
+details{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:700;color:var(--blue);display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:1rem 0}
+summary::after{content:"";width:.5rem;height:.5rem;transform:translateY(-2px) rotate(45deg);border:solid currentColor;border-width:0 2px 2px 0;margin-right:.4rem;flex:none}
+details[open]>summary:after{transform:translateY(2px) rotate(225deg)}
+summary::-webkit-details-marker{display:none}
+details .fields{padding:1px 0 1.2rem}
+button,.tool{cursor:pointer;background:none;border:0;padding:0;color:var(--blue);font:700 .94rem/1.38 DM,Arial,sans-serif;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:.47rem}
+button:hover,.tool:hover{text-decoration:underline;text-underline-offset:.23rem}
+.preview{position:sticky;top:18px;min-width:0}
+.panel{padding:clamp(17px,2.1vw,30px);background:var(--ice);border-radius:15px;border:1px solid #dce7f3}
+.bar{flex-wrap:wrap;gap:.6rem}
+.segment{display:inline-flex;border-radius:8px;background:#fff;border:1px solid #adc3da;padding:3px;min-width:0;gap:2px;margin:0}
+.segment input,.segment legend,.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.segment label{font-size:.89rem;display:flex;align-items:center;justify-content:center;padding:.48rem .84rem;min-height:36px;border-radius:5px;cursor:pointer;color:var(--navy)}
+.segment input:checked+label{color:white;background:var(--blue)}
+.segment input:focus-visible+label{outline:3px solid var(--navy);outline-offset:2px}
+.paper{background:white;border-radius:9px;border:1px solid #cfdeed;box-shadow:0 5px 12px #00285b08;padding:clamp(18px,2vw,29px);margin:1.15rem 0}
+#sample{overflow-wrap:anywhere;min-width:0}
 #sample table{max-width:100%}
-.actions{justify-content:flex-start;flex-wrap:wrap;gap:12px 20px}
-button,.actions a,summary{cursor:pointer;font:700 15px/1.35 DM,Arial,sans-serif}
-button{background:var(--red);border:0;color:white;border-radius:6px;padding:13px 21px;display:inline-flex;gap:10px;align-items:center}
-button:hover{background:#a31020}
-#notice{font-size:15px;color:var(--navy);font-weight:700}
-#notice:not(:empty){margin-top:12px}
-.guide{margin-top:24px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
-.guide p{margin-top:8px}
-summary{color:var(--blue);padding-top:12px}
-footer{border-top:1px solid var(--line);flex-wrap:wrap}
-@media(max-width:830px){.layout{grid-template-columns:1fr;gap:24px}main,header,footer{max-width:610px}main{padding-top:28px}.layout{margin-top:25px}}
-@media(max-width:510px){header{font-size:14px;padding:18px 0}.panel{padding:18px 12px}#sample{padding:18px 9px;margin:14px 0 16px}.actions{gap:14px}button{padding:12px 14px}footer{gap:8px}}
+.logo-options{display:flex;gap:.55rem 1rem;justify-content:space-between;align-items:center;flex-wrap:wrap}
+.logo-options .segment label{font-size:.85rem;min-height:32px;padding:.32rem .72rem}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:.95rem 1.45rem;padding-top:1rem;border-top:1px solid #c8d8eb;margin-top:1.15rem}
+.primary{border-radius:6px;padding:.85rem 1.14rem;color:white;background:var(--red);min-height:45px}
+.primary:hover{background:#a10b21;text-decoration:none}
+#notice{font-weight:700;font-size:.92rem}
+#notice:not(:empty){margin-top:.9rem}
+.note{font-size:.9rem;color:var(--muted);margin:.88rem 0 0}
+.guide{margin-top:1rem;border-top:none;color:var(--muted);font-size:.95rem}
+.guide summary{padding:.25rem 0}
+.guide p{margin-top:.6rem}
+footer{border-top:1px solid var(--line);border-bottom:none;color:var(--muted);flex-wrap:wrap;font-size:.9rem}
+.jump{display:none}
+@media(max-width:920px){.grid{grid-template-columns:100%;gap:1.85rem}.preview{position:static}.jump{display:inline;font-weight:bold;font-size:.92rem}header,main,footer{max-width:660px}.grid{margin-top:1.45rem}#preview{scroll-margin-top:1rem}}
+@media(max-width:540px){.pair{grid-template-columns:minmax(0,1fr)}main{padding:1.55rem 0}header{padding:1.1rem 0}.preview{margin-inline:-2vw}.panel{padding:14px 11px}.paper{padding:18px 11px}.segment label{padding:.45rem .67rem}h2{font-size:1.18rem}.actions{gap:.96rem 1.1rem}.actions .primary{width:100%}footer{gap:.62rem}.lead{font-size:.98rem}}
+@media(forced-colors:active){.segment input:checked+label{outline:2px solid Highlight;text-decoration:underline}}
+@media print{header,footer,.editor,.kicker,h1,.lead,.panel>.bar,.logo-options,.actions,.guide,.note,#notice{display:none}main,.grid,.preview,.panel,.paper{display:block;border:none;box-shadow:none;position:static;margin:0;padding:0;background:white}}
 </style>
 </head>
 <body>
-<header><a href="../"><picture><source media="(prefers-reduced-motion: reduce)" srcset="../assets/lab-standard.svg"><img src="../assets/lab-motion.svg" alt="THE PUG home"></picture></a><a href="../people/">Meet the team ↗</a></header>
+<header><a href="https://chuyangy.github.io/PUGYANG/" aria-label="THE PUG home"><picture><source media="(prefers-reduced-motion:reduce)" srcset="../assets/lab-standard.svg"><img width="202" style="height:auto" src="../assets/lab-motion.svg" alt="THE PUG"></picture></a>
+<a href="https://chuyangy.github.io/PUGYANG/people/">Meet the team ↗</a></header>
 <main>
-<p class="kicker">Lab members</p>
-<h1>Your email signature</h1>
-<div class="layout">
-<section aria-label="Signature details">
-<label>Your name<input id="person" placeholder="Your full name" autocomplete="off" maxlength="90" required></label>
-<label>Lab role<input id="role" value="Student Researcher" list="roles" maxlength="100" autocomplete="off" required></label>
-<datalist id="roles"><option value="Student Researcher"><option value="Lab Manager &amp; Student Researcher"><option value="Research Advisor"><option value="Lab Director &amp; Principal Investigator"><option value="Former Student Researcher"></datalist>
-<label>Affiliation <span>(optional)</span><input id="affiliation" placeholder="University or organization" maxlength="120" autocomplete="off"></label>
-<label>Work email <span>(optional)</span><input id="contact" type="email" placeholder="Your email address" maxlength="140" autocomplete="off"></label>
-<p class="hint">Your details stay in this browser. You can edit the role or choose one from the list.</p>
+<p class="kicker">Member tools</p>
+<h1>Email signature</h1>
+<p class="lead">Put your university or professional role first. Add your role at THE PUG below it.</p>
+<div class="grid">
+<section class="editor" aria-labelledby="edit-title">
+  <div class="bar"><h2 id="edit-title">Your details</h2><a href="#preview" class="jump">See preview ↓</a><button type="button" id="clear">Clear all</button></div>
+  <div class="fields">
+    <div class="pair">
+      <label>Full name<input id="person" value="" autocomplete="off" required maxlength="90" placeholder="Your name"></label>
+      <label>Credentials <span>(optional)</span><input id="credentials" value="" autocomplete="off" maxlength="70" placeholder="Ph.D., C.M."></label>
+    </div>
+    <label>Primary role or degree<input id="primary" value="Graduate Student" autocomplete="off" maxlength="150" placeholder="e.g. Assistant Professor or M.S. student"></label>
+    <label>University or organization<input id="affiliation" value="Embry-Riddle Aeronautical University" autocomplete="off" maxlength="145" placeholder="Your institution"></label>
+    <label>School or department<input id="school" value="" autocomplete="off" maxlength="140" placeholder="School, department or division"></label>
+    <label>Lab role<input id="role" value="Student Researcher" required list="roles" autocomplete="off" maxlength="120" placeholder="Choose a role or type your own"></label>
+    <datalist id="roles"><option value="Student Researcher"><option value="Lab Manager &amp; Student Researcher"><option value="Research Advisor"><option value="Lab Director &amp; Principal Investigator"><option value="Former Student Researcher"></datalist>
+    <label>Work email<input id="contact" value="" type="email" autocomplete="off" maxlength="140" placeholder="name@university.edu"></label>
+  </div>
+  <div class="extras">
+    <details id="roles-extra"><summary>Program and professional service</summary>
+      <div class="fields">
+        <label>Additional title<input id="appointment" value="" maxlength="110" autocomplete="off" placeholder="Program Coordinator"></label>
+        <label>Program name<input id="program" value="" maxlength="135" autocomplete="off" placeholder="M.S. in Uncrewed Systems"></label>
+        <label>Program link <span>(optional)</span><input id="programURL" value="" type="url" maxlength="600" placeholder="https://…" autocomplete="off"></label>
+        <label>Professional service<input id="service" value="" maxlength="135" autocomplete="off" placeholder="ACRP Ambassador, Cohort 2026–2028"></label>
+        <label>Service link <span>(optional)</span><input id="serviceURL" value="" type="url" maxlength="600" placeholder="https://…" autocomplete="off"></label>
+      </div>
+    </details>
+    <details><summary>Phone numbers and mailing address</summary>
+      <div class="fields">
+        <div class="pair">
+          <label>Office phone<input id="office" value="" type="tel" autocomplete="off" maxlength="33" placeholder="Office number"></label>
+          <label>Mobile phone<input id="mobile" value="" type="tel" autocomplete="off" maxlength="33" placeholder="Mobile number"></label>
+        </div>
+        <label>Mailing address<input id="address" value="" autocomplete="off" maxlength="200" placeholder="Street, city, state and postal code"></label>
+        <label>Campus line<input id="campus" value="" autocomplete="off" maxlength="115" placeholder="Florida | Arizona | Worldwide"></label>
+        <label>Personal note or milestone<input id="note" value="" autocomplete="off" maxlength="100" placeholder="Optional"></label>
+      </div>
+    </details>
+  </div>
+  <p class="tips"><svg width="16" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="8" width="12" height="9" rx="2"/><path d="M5.5 8V5a3.5 3.5 0 017 0v3"/></svg>Edits stay in this tab. Save a copy before closing it.</p>
 </section>
-<section class="panel" aria-labelledby="preview">
-<div class="preview-heading">
-<h2 id="preview">Preview</h2>
-<fieldset class="formats">
-<legend>Logo format</legend>
-<input id="animated" type="radio" name="format" value="gif" checked><label for="animated">Animated GIF</label>
-<input id="still" type="radio" name="format" value="png"><label for="still">Still PNG</label>
-</fieldset>
-</div>
-<div id="sample"></div>
-<div class="actions"><button id="copy" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/></svg>Copy signature</button>
-<a id="download" download="THE-PUG-logo.gif" href="../assets/the-pug-email.gif">Download GIF logo</a></div>
-<p id="notice" role="status"></p>
-<div class="guide"><h3>Use it in your email</h3>
-<p>Choose a logo, then copy and paste your signature into your email app’s signature editor. Keep the formatting, save and send yourself a test email.</p>
-<details><summary>What if the logo is still or missing?</summary><p>Some email apps show only the first frame of a GIF. It contains the complete logo. If the image is missing, download the logo and insert it at 110 pixels wide. The website link works even when images are blocked.</p></details>
-</div>
+<section class="preview" aria-labelledby="preview-title" id="preview">
+  <div class="panel">
+    <div class="bar"><h2 id="preview-title">Preview</h2>
+      <fieldset class="segment"><legend>Signature length</legend>
+        <input type="radio" id="full" name="mode" checked><label for="full">Full signature</label>
+        <input type="radio" id="reply" name="mode"><label for="reply">Replies</label>
+      </fieldset>
+    </div>
+    <div class="paper"><div id="sample"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;text-align:left;max-width:500px;background-color:#ffffff;" bgcolor="#ffffff"><tbody><tr><td style="padding:0;vertical-align:top;overflow-wrap:anywhere;padding-top:0px;font-family:Arial,Helvetica,sans-serif;font-size:21px;line-height:26px;font-weight:700;color:#00285b;"><strong>Your name</strong></td></tr><tr><td style="padding:0;vertical-align:top;overflow-wrap:anywhere;padding-top:2px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:21px;font-weight:700;color:#00285b;">Graduate Student</td></tr><tr><td style="padding:0;vertical-align:top;overflow-wrap:anywhere;padding-top:8px;font-family:Arial,Helvetica,sans-serif;font-size:14px;line-height:19px;font-weight:700;color:#00285b;">Embry-Riddle Aeronautical University</td></tr><tr><td style="padding:11px 0 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;text-align:left;"><tbody><tr><td valign="middle" width="96" style="width:96px;vertical-align:middle;padding:0 12px 0 0;"><a href="https://chuyangy.github.io/PUGYANG/" style="text-decoration:none;color:#00285b;"><img src="../assets/the-pug-email.gif" alt="THE PUG" border="0" width="96" height="46" style="display:block;border:0;width:96px;height:46px;"></a></td><td valign="middle" style="vertical-align:middle;border-left:2px solid #cc2134;padding:2px 0 2px 12px;overflow-wrap:anywhere;font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:700;color:#00285b;"><strong>Student Researcher</strong><br><span style="font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;font-weight:400;color:#075b9f;"><a href="https://chuyangy.github.io/PUGYANG/" style="color:#075b9f;text-decoration:underline;">Planning under Uncertainty Group</a></span></td></tr></tbody></table></td></tr></tbody></table></div></div>
+    <div class="logo-options">
+      <fieldset class="segment"><legend>Logo format</legend>
+        <input type="radio" id="animated" name="format" checked><label for="animated">Animated GIF</label>
+        <input type="radio" id="still" name="format"><label for="still">Still PNG</label>
+      </fieldset>
+      <a id="download" class="tool" download="THE-PUG-logo.gif" href="../assets/the-pug-email.gif">Download logo</a>
+    </div>
+    <div class="actions">
+      <button id="copy" type="button" class="primary"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0 2 2v9a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9"/></svg>Copy signature</button>
+      <button id="save" type="button">Save HTML</button><button type="button" id="plain">Copy plain text</button>
+    </div>
+    <p id="notice" role="status"></p>
+    <p id="message" class="note">The full version includes all the details you enter.</p>
+  </div>
+  <details class="guide"><summary>How to use your signature</summary>
+    <p>Select a version and click <strong>Copy signature</strong>. Paste it into your email app’s signature editor with formatting intact. Save the full version for new messages and the shorter version for replies.</p>
+    <p>Send yourself a test message. If your email app blocks animation, choose the still PNG. If the image is missing, download the logo and insert it at 96 pixels wide.</p>
+    <p><strong>Save HTML</strong> creates a file containing only the selected signature. Open that file in a browser, select everything and copy it into your email app. The logo loads from THE PUG’s public website.</p>
+  </details>
 </section>
 </div>
-<noscript>Please turn on JavaScript to preview and copy a signature.</noscript>
+<noscript>Turn on JavaScript to edit and copy a signature.</noscript>
 </main>
-<footer><span>Planning under Uncertainty Group</span><a href="../">THE PUG website</a></footer>
+<footer><span>Planning under Uncertainty Group</span><a href="https://chuyangy.github.io/PUGYANG/">THE PUG website ↗</a></footer>
 <script>
 'use strict';
 const home='https://chuyangy.github.io/PUGYANG/';
-const logo=home+'assets/the-pug-email.gif';
-const stillLogo=home+'assets/the-pug-email.png';
-const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
-function signature(name,role,affiliation,email,src=logo) {
- const linkStyle='color:#03539e;text-decoration:underline;font-size:13px;line-height:19px;';
- const textStyle='font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:19px;color:#283f57;';
- const org=affiliation?'<div style="'+textStyle+'">'+esc(affiliation)+'</div>':'';
- const address=email?'<div style="'+textStyle+'"><a style="'+linkStyle+'" href="mailto:'+encodeURIComponent(email).replace('%40','@')+'">'+esc(email)+'</a></div>':'';
- return '<table role="presentation" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="border-collapse:collapse;background-color:#ffffff;text-align:left;"><tbody><tr>'+
- '<td width="110" valign="middle" style="width:110px;padding:5px 13px 5px 0;vertical-align:middle;"><a href="'+home+'"><img alt="THE PUG" width="110" height="53" border="0" src="'+src+'" style="display:block;border:0;width:110px;height:53px;"></a></td>'+
- '<td valign="middle" style="border-left:2px solid #d61e2f;padding:3px 0 3px 14px;vertical-align:middle;overflow-wrap:anywhere;'+textStyle+'">'+
- '<div style="font:bold 18px/23px Arial,Helvetica,sans-serif;color:#00285b;"><strong>'+esc(name)+'</strong></div>'+
- '<div style="font:bold 13px/20px Arial,Helvetica,sans-serif;color:#03539e;">'+esc(role)+'</div>'+
- '<div style="'+textStyle+'">Planning under Uncertainty Group</div>'+org+address+
- '<div style="'+textStyle+'"><a href="'+home+'" style="font-weight:bold;'+linkStyle+'">THE PUG website</a></div></td></tr></tbody></table>';
+const webLogo=ext=>home+'assets/the-pug-email.'+ext;
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'","&#39;");
+function webURL(s){
+  if(!/^https:\/\/[^\s]+$/i.test(s))return '';
+  try{
+    const u=new URL(s);
+    return u.protocol==='https:'&&!u.username&&!u.password?u.href:'';
+  }catch{return '';}
 }
-function plain(name,role,org,email){return [name,role,'THE PUG | Planning under Uncertainty Group',org,email,home].filter(Boolean).join('\n')}
-// Browser controls
+const dial=s=>(s.startsWith('+')?'+':'')+s.replace(/\D/g,'');
+const dot='&nbsp; <span style="color:#879db5;">&#183;</span> &nbsp;';
+function signature(d,reply,src){
+  const navy='#00285b',blue='#075b9f',slate='#425973';
+  const style=(px,lh,color=navy,bold=false)=>'font-family:Arial,Helvetica,sans-serif;font-size:'+px+'px;line-height:'+lh+'px;font-weight:'+(bold?'700':'400')+';color:'+color+';';
+  const table='role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;text-align:left;';
+  const cell='padding:0;vertical-align:top;overflow-wrap:anywhere;';
+  const link=(href,text,color=blue,decoration='underline')=>'<a href="'+esc(href)+'" style="color:'+color+';text-decoration:'+decoration+';">'+esc(text)+'</a>';
+  const linked=(value,url)=>value&&webURL(url)?link(webURL(url),value):esc(value);
+  const parts=[];
+  const row=(s,css,top=0)=>{if(s)parts.push('<tr><td style="'+cell+'padding-top:'+top+'px;'+css+'">'+s+'</td></tr>');};
+  const contact=d.contact?link('mailto:'+encodeURIComponent(d.contact).replace('%40','@'),d.contact):'';
+  const name='<strong>'+esc(d.person)+'</strong>'+(d.credentials?'<span style="'+style(14,19,slate)+'">, '+esc(d.credentials)+'</span>':'');
+  row(name,style(reply?18:21,reply?23:26,navy,true));
+  if(reply){
+    row([d.primary,d.affiliation].filter(Boolean).map(esc).join(dot),style(13,18,navy,true),2);
+    row(contact,style(13,18),1);
+  } else {
+    row(esc(d.primary),style(15,21,navy,true),2);
+    row([esc(d.appointment),linked(d.program,d.programURL)].filter(Boolean).join(', '),style(14,20,'#213e61'));
+    row(linked(d.service,d.serviceURL),style(13,19,slate));
+    row(esc(d.affiliation),style(14,19,navy,true),8);
+    row(esc(d.school),style(13,18,slate),d.affiliation?0:6);
+    row([d.campus,d.note].filter(Boolean).map(esc).join(dot),style(12,17,slate));
+    row(esc(d.address),style(13,18,slate));
+    row(contact,style(13,19,blue,true),7);
+    const tel=(label,number)=>number?'<span style="white-space:nowrap;"><b style="color:'+navy+';">'+label+'</b>&nbsp;'+link('tel:'+dial(number),number,slate,'none')+'</span>':'';
+    row([tel('Office',d.office),tel('Mobile',d.mobile)].filter(Boolean).join(dot),style(13,19,slate),contact?0:6);
+  }
+  const w=reply?72:96,h=reply?35:46;
+  const brand='<a href="'+home+'" style="text-decoration:none;color:'+navy+';"><img src="'+esc(src)+'" alt="THE PUG" border="0" width="'+w+'" height="'+h+'" style="display:block;border:0;width:'+w+'px;height:'+h+'px;"></a>';
+  const lab='<table '+table+'"><tbody><tr>'+
+    '<td valign="middle" width="'+w+'" style="width:'+w+'px;vertical-align:middle;padding:0 12px 0 0;">'+brand+'</td>'+
+    '<td valign="middle" style="vertical-align:middle;border-left:2px solid #cc2134;padding:2px 0 2px 12px;overflow-wrap:anywhere;'+style(reply?12:13,18,navy,true)+'">'+
+    '<strong>'+esc(d.role)+'</strong><br><span style="'+style(reply?12:13,18,blue)+'">'+link(home,'Planning under Uncertainty Group')+'</span></td></tr></tbody></table>';
+  parts.push('<tr><td style="padding:'+(reply?7:11)+'px 0 0;">'+lab+'</td></tr>');
+  return '<table '+table+'max-width:500px;background-color:#ffffff;" bgcolor="#ffffff"><tbody>'+parts.join('')+'</tbody></table>';
+}
+function plaintext(d,reply){
+  const withLink=(text,url)=>text&&webURL(url)?text+' ('+webURL(url)+')':text;
+  const join=(a,sep=' | ')=>a.filter(Boolean).join(sep);
+  return [join([d.person,d.credentials],', '),d.primary,
+    !reply&&join([d.appointment,withLink(d.program,d.programURL)],', '),
+    !reply&&withLink(d.service,d.serviceURL),d.affiliation,!reply&&d.school,
+    !reply&&join([d.campus,d.note]),!reply&&d.address,d.contact,
+    !reply&&join([d.office&&'Office '+d.office,d.mobile&&'Mobile '+d.mobile]),
+    d.role+' | THE PUG','Planning under Uncertainty Group',home].filter(Boolean).join('\n');
+}
+function page(body){
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>THE PUG email signature</title></head><body style="background:white;margin:14px;">'+body+'</body></html>';
+}
+
 const get=id=>document.getElementById(id);
-const fields=['person','role','affiliation','contact'].map(get);
-const details=()=>fields.map(f=>f.value.trim());
-const sample=get('sample'),notice=get('notice');
-const animated=get('animated'),still=get('still'),download=get('download');
-const selectedLogo=()=>animated.checked?logo:stillLogo;
-if(window.matchMedia('(prefers-reduced-motion: reduce)').matches)still.checked=true;
+const fields=Array.from(document.querySelectorAll('.editor input'));
+const preview=get('sample'), notice=get('notice'), download=get('download');
+const values=()=>Object.fromEntries(fields.map(f=>[f.id,f.value.trim()]));
+const format=()=>get('animated').checked?'gif':'png';
+const mode=()=>get('reply').checked;
+const files={gif:'../assets/the-pug-email.gif',png:'../assets/the-pug-email.png'};
+if(window.matchMedia('(prefers-reduced-motion:reduce)').matches)get('still').checked=true;
 function render(){
- const [n,r,a,e]=details();
- const format=animated.checked?'gif':'png';
- download.href=new URL('../assets/the-pug-email.'+format,location.href).href;
- download.download='THE-PUG-logo.'+format;
- download.textContent='Download '+format.toUpperCase()+' logo';
- sample.innerHTML=signature(n||'Your name',r||'Lab role',a,fields[3].validity.valid?e:'',download.href);
- notice.textContent='';
+  const d=values();
+  const ext=format();
+  download.href=files[ext];
+  download.download='THE-PUG-logo.'+ext;
+  download.textContent='Download '+ext.toUpperCase()+' logo';
+  if(!get('contact').validity.valid)d.contact='';
+  d.person=d.person||'Your name';
+  d.role=d.role||'Your lab role';
+  preview.innerHTML=signature(d,mode(),download.href);
+  get('message').textContent=mode()?'Replies keep your name, main role, organization, email and lab role.':'The full version includes all the details you enter.';
+  notice.textContent='';
 }
-[animated,still].forEach(option=>option.addEventListener('change',render));
-fields.forEach(f=>f.addEventListener('input',()=>{f.setCustomValidity('');render()}));
-get('copy').addEventListener('click',async()=>{
- for(const f of fields){
-  f.setCustomValidity(f.required&&!f.value.trim()?'Please complete this field.':'');
-  if(!f.reportValidity())return;
- }
- const data=details(),html=signature(...data,selectedLogo()),text=plain(...data);
- const done='Copied. Paste the signature into your email settings.';
- try {
-  await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]);
+function checked(){
+  for(const f of fields){
+    f.setCustomValidity('');
+    if(mode()&&!['person','credentials','role','contact','primary','affiliation'].includes(f.id))continue;
+    const v=f.value.trim();
+    if(f.required&&!v)f.setCustomValidity('Enter your '+(f.id==='person'?'name.':'lab role.'));
+    if(f.type==='url'&&v&&!webURL(v))f.setCustomValidity('Enter a complete link starting with https:// or clear this field.');
+    if(f.type==='tel'&&v&&!/^\+?\d{5,16}$/.test(dial(v)))f.setCustomValidity('Check the phone number or leave it blank.');
+    if(!f.validity.valid){
+      const parent=f.closest('details');
+      if(parent)parent.open=true;
+      f.focus();f.reportValidity();return;
+    }
+  }
+  const d=values();
+  return {html:signature(d,mode(),webLogo(format())),text:plaintext(d,mode())};
+}
+function selectSample(){
+ const range=document.createRange(),selection=window.getSelection();
+ range.selectNodeContents(preview);
+ selection.removeAllRanges();selection.addRange(range);
+}
+async function copy(plain){
+ const data=checked();if(!data)return;
+ const done=plain?'Plain text copied.':'Signature copied. Paste it into your email settings.';
+ const payload={'text/plain':data.text};
+ if(!plain)payload['text/html']=data.html;
+ try{
+  if(plain)await navigator.clipboard.writeText(data.text);
+  else await navigator.clipboard.write([new ClipboardItem(Object.fromEntries(Object.entries(payload).map(([type,s])=>[type,new Blob([s],{type})])))]);
   notice.textContent=done;
  }catch{
-  const range=document.createRange(), selection=window.getSelection();
-  range.selectNodeContents(sample);selection.removeAllRanges();selection.addRange(range);
-  let copied=false;
-  function onCopy(e){if(e.clipboardData){e.preventDefault();e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',text)}}
+  let copied=false,handled=false;
+  selectSample();
+  const onCopy=event=>{
+   if(!event.clipboardData)return;
+   event.preventDefault();
+   for(const [type,s] of Object.entries(payload))event.clipboardData.setData(type,s);
+   handled=true;
+  };
   document.addEventListener('copy',onCopy);
-  try{copied=document.execCommand('copy')}catch{}finally{document.removeEventListener('copy',onCopy)}
-  if(copied)selection.removeAllRanges();
-  notice.textContent=copied?done:'The signature is selected. Press Ctrl+C or ⌘C, or tap Copy.';
+  try{copied=document.execCommand('copy')&&handled;}catch{}finally{document.removeEventListener('copy',onCopy);}
+  if(copied){window.getSelection().removeAllRanges();notice.textContent=done;}
+  else if(plain){
+    const area=document.createElement('textarea');area.readOnly=true;area.value=data.text;area.rows=8;
+    area.style.width='100%';notice.textContent='Select and copy the plain text below.';notice.append(area);area.select();
+  }else{
+    notice.textContent='Clipboard access is unavailable. Choose Save HTML, open the file and copy its contents.';
+  }
  }
+}
+for(const f of fields)f.addEventListener('input',()=>{f.setCustomValidity('');render()});
+document.querySelectorAll('input[type=radio]').forEach(f=>f.addEventListener('change',render));
+get('copy').addEventListener('click',()=>copy(false));
+get('plain').addEventListener('click',()=>copy(true));
+get('save').addEventListener('click',()=>{
+  const data=checked();if(!data)return;
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([page(data.html)],{type:'text/html;charset=utf-8'}));
+  a.download='THE-PUG-'+(mode()?'reply':'full')+'-signature.html';
+  document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+  notice.textContent='Open the downloaded file, select all and copy into your email settings.';
+});
+get('clear').addEventListener('click',()=>{
+  const last=values();
+  fields.forEach(f=>{f.value='';f.setCustomValidity('')});
+  render();get('person').focus();
+  const undo=document.createElement('button');undo.type='button';undo.textContent='Undo';
+  undo.addEventListener('click',()=>{fields.forEach(f=>{f.value=last[f.id]});render()});
+  notice.textContent='Details cleared. ';notice.append(undo);
 });
 render();
+
 </script>
 </body>
 </html>
