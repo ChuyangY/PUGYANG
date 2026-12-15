@@ -37,7 +37,9 @@ document.documentElement.classList.add('js');
     const controls = [...container.querySelectorAll('[data-filter]')];
     if (!controls.length) return;
     const entries = [...container.querySelectorAll('[data-theme]')];
-    const member = container.querySelector('[data-recipient]');
+    const facet = container.querySelector('[data-recipient],[data-funding]');
+    const funding = facet?.hasAttribute('data-funding');
+    const paramName = funding ? 'funding' : 'member';
     const search = container.querySelector('[data-search]');
     const reset = container.querySelector('[data-reset]');
     const empty = container.querySelector('.empty');
@@ -55,27 +57,28 @@ document.documentElement.classList.add('js');
       }
       const record = row.cloneNode(true);
       record.querySelector('.work-image')?.remove();
-      return normalize(record.textContent.replace('(opens a new tab)', ''));
+      const code = row.querySelector('.study-tag span')?.textContent || '';
+      return normalize(record.textContent.replace('(opens a new tab)', '') + ' ' + code.replace(/[^a-z0-9]/gi,'') + ' ' + code.replace(/[^0-9]/g,'') + ' ' + (code.includes('ACRP') ? 'ACRP' + code.replace(/[^0-9]/g,'') : ''));
     }) : [];
     function readSelection(url) {
       type = controls.find(el => el.dataset.filter === url.searchParams.get('type'))?.dataset.filter || 'all';
-      if (member) {
-        member.value = url.searchParams.get('member') || '';
-        if (member.selectedIndex < 0) member.value = '';
+      if (facet) {
+        facet.value = url.searchParams.get(paramName) || '';
+        if (facet.selectedIndex < 0) facet.value = '';
       }
       if (search) search.value = url.searchParams.get('q') || '';
     }
     readSelection(new URL(location.href));
 
     function apply(updateUrl = true) {
-      const key = member?.value || '';
+      const key = facet?.value || '';
       const text = search?.value.trim() || '';
       const words = normalize(text).split(' ');
       let visible = 0;
       controls.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.filter === type)));
       entries.forEach((entry, i) => {
         const match = (type === 'all' || entry.dataset.theme === type)
-          && (!key || entry.dataset.members.split(' ').includes(key))
+          && (!key || (funding ? entry.dataset.fundingSource === key : entry.dataset.members.split(' ').includes(key)))
           && (!text || words.every(word => titles[i].includes(word)));
         entry.hidden = !match;
         if (match) visible += 1;
@@ -92,7 +95,7 @@ document.documentElement.classList.add('js');
         if (updated.hash && document.getElementById(updated.hash.slice(1))?.hidden) {
           updated.hash = container.id;
         }
-        for (const [param, value] of [['type', type === 'all' ? '' : type], ['member', key], ['q', text]]) {
+        for (const [param, value] of [['type', type === 'all' ? '' : type], [paramName, key], ['q', text]]) {
           if (value) updated.searchParams.set(param, value);
           else updated.searchParams.delete(param);
         }
@@ -103,14 +106,14 @@ document.documentElement.classList.add('js');
       type = control.dataset.filter;
       apply();
     }));
-    member?.addEventListener('change', () => apply());
+    facet?.addEventListener('change', () => apply());
     search?.addEventListener('input', () => apply());
     reset?.addEventListener('click', () => {
       if (search) search.value = '';
-      if (member) member.value = '';
+      if (facet) facet.value = '';
       type = 'all';
       apply();
-      (member || !search ? controls[0] : search).focus();
+      (facet || !search ? controls[0] : search).focus();
     });
     // A link from the gallery can point into a previously filtered list.
     function revealEntry() {
@@ -118,7 +121,7 @@ document.documentElement.classList.add('js');
       const target = document.getElementById(location.hash.slice(1));
       if (!target?.hidden || !entries.includes(target)) return;
       if (search) search.value = '';
-      if (member) member.value = '';
+      if (facet) facet.value = '';
       type = 'all';
       apply();
       target.scrollIntoView({block:'start'});

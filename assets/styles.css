@@ -1060,7 +1060,17 @@ html{scroll-padding-top:6.25rem}
 .study-tag{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .95rem;color:var(--ink);font-weight:700;font-size:.8rem;
   letter-spacing:.075em;line-height:1.25;text-transform:uppercase;margin-bottom:.86rem}
 .study-tag strong{border-radius:4px;padding:.35rem .6rem;background:#e9eff7;color:#385673}
-.study-record[data-theme="funded"] .study-tag strong{background:var(--blue);color:white}
+.study-record[data-theme="active"] .study-tag strong{background:var(--blue);color:white}
+.study-tag b{font-size:.78rem;color:var(--ink);font-weight:700}
+.study-tag span{border-left:1px solid #aac2dc;padding-inline-start:.89rem}
+#portfolio .member-picker{max-width:100%}
+#portfolio .member-picker select{min-width:14.9rem}
+#portfolio .archive-tools{gap:.85rem}
+@media(max-width:525px){
+ #portfolio .archive-tools .field-group,#portfolio .member-picker{width:100%}
+ #portfolio .member-picker select{min-width:0}
+ .study-tag span{padding:0;border:0}
+}
 .study-tag span{color:var(--red-hover)}
 .project-links{margin-top:1rem}
 .study-facts{margin:0;padding:0 0 0 clamp(1.2rem,2.1vw,2rem);border-left:1px solid var(--edge);font-size:.977rem;line-height:1.43}
