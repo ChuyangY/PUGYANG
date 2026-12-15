@@ -649,3 +649,18 @@ body:has(.image-viewer[open]){overflow:hidden}
  .work-image a::after,.image-credit a::after,.expand-mark,.image-viewer{display:none!important}
  .entry,.news-item,.session,.honor{break-inside:avoid}
 }
+
+/* Research topics link to the full citation or scheduled presentation. */
+.project{align-items:start}
+.research-work{margin-top:1.5rem}
+.research-work h3{font-size:1.08rem;letter-spacing:-.012em;margin-bottom:.75rem}
+.outputs{list-style:none;padding:0}
+.outputs li{border-top:1px solid var(--edge)}
+.output{display:grid;align-items:center;gap:.2rem 1rem;grid-template-columns:1fr auto;padding:.83rem 0;font-size:1rem;line-height:1.35;color:var(--blue)}
+.output-type{grid-column:1;font-size:.8rem;color:var(--text);letter-spacing:.025em}
+.output-title{grid-column:1;font-weight:700}
+.output [aria-hidden]{grid-area:1/2/3/3;font-size:1.3rem}
+.output:hover .output-title,.more-outputs summary:hover{text-decoration:underline;text-underline-offset:.18em}
+.output:hover .output-title,.output:hover [aria-hidden]{color:var(--red-hover)}
+.more-outputs summary{cursor:pointer;color:var(--blue);font-size:.96rem;font-weight:700;padding:.8rem 0;border-top:1px solid var(--edge)}
+.entry:target,.session:target{box-shadow:-4px 0 var(--red);padding-left:1.15rem;background:linear-gradient(to right,var(--pale),white 85%);scroll-margin-top:1rem}
