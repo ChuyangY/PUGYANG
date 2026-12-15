@@ -6,7 +6,7 @@
 <meta property="og:title" content="Aviation &amp; Low-Altitude Airspace | THE PUG"><meta property="og:description" content="THE PUG · Planning under Uncertainty Group. At THE PUG, we study how pilots, controllers, and drone crews plan safe flights when weather, traffic, and information change."><meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preload" as="font" href="assets/fonts/Manrope_700Bold.woff" type="font/woff" crossorigin>
-<link rel="stylesheet" href="assets/styles.css?v=7c84cfba27ce"><script src="assets/app.js?v=6ab8510e03f2" defer></script></head>
+<link rel="stylesheet" href="assets/styles.css?v=7c84cfba27ce"><script src="assets/app.js?v=6ab8510e03f2" defer></script><!-- pug-visits:start --><link rel="stylesheet" href="assets/visits.css?v=1"><script src="assets/visits.js?v=1" defer></script><!-- pug-visits:end --></head>
 <body class="page-home"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="wrap header-inner">
   <a class="brand" href="./" aria-label="THE PUG home"><img class="flight-brand" src="assets/lab-motion.svg" data-still="assets/lab-standard.svg" width="694" height="110" alt="THE PUG"></a>
@@ -148,7 +148,75 @@
       <aside class="meet-mascot">
         <img src="assets/nezuko-aviator.webp" loading="lazy" width="1254" height="1254" alt="Nezuko illustrated in a deep blue pilot headset and a red scarf with silver wings.">
         <div><p class="label">Our mascot</p><h3>Small paws. Big skies.</h3>
-        <a class="link" href="people/#nezuko">Meet Nezuko</a></div></aside></div></section></main><dialog class="image-viewer" aria-labelledby="viewer-name">
+        <a class="link" href="people/#nezuko">Meet Nezuko</a></div></aside></div></section><!-- pug-visits:start --><section id="visits" class="band" aria-labelledby="visits-title">
+  <div class="wrap">
+    <div class="wv-heading">
+      <div><p class="kicker">Global reach</p><h2 id="visits-title">Worldwide visits</h2></div>
+      <div role="group" aria-label="Visit period" class="wv-period">
+        <button type="button" data-days="1" aria-pressed="false">Today</button>
+        <button type="button" data-days="7" aria-pressed="false">7 days</button>
+        <button type="button" data-days="30" aria-pressed="false">30 days</button>
+        <button type="button" data-days="0" aria-pressed="true">All time</button>
+      </div>
+    </div>
+    <p class="wv-caption">Only visits that readers choose to share appear here. The map shows estimated regions.</p>
+    <div class="wv-layout">
+      <div class="wv-sky">
+        <div class="wv-instruments">
+          <div><span>Visits</span><strong id="wv-total">—</strong></div>
+          <div><span>Regions reached</span><strong id="wv-regions">—</strong></div>
+          <div class="wv-focus"><span id="wv-label">Since launch</span><strong id="wv-selected">Dec 15, 2026</strong></div>
+        </div>
+        <div class="wv-map">
+          <img src="assets/visits-world.svg" alt="" width="1200" height="510" loading="lazy">
+          <button class="wv-pin" data-region="na" aria-label="North America" aria-pressed="false" type="button" style="left:21.42%;top:29.61%"><span></span></button>
+          <button class="wv-pin" data-region="sa" aria-label="South America" aria-pressed="false" type="button" style="left:33.92%;top:69.41%"><span></span></button>
+          <button class="wv-pin" data-region="eu" aria-label="Europe" aria-pressed="false" type="button" style="left:55.00%;top:24.12%"><span></span></button>
+          <button class="wv-pin" data-region="af" aria-label="Africa" aria-pressed="false" type="button" style="left:55.00%;top:54.31%"><span></span></button>
+          <button class="wv-pin" data-region="as" aria-label="Asia" aria-pressed="false" type="button" style="left:76.67%;top:32.35%"><span></span></button>
+          <button class="wv-pin" data-region="oc" aria-label="Oceania" aria-pressed="false" type="button" style="left:88.08%;top:76.27%"><span></span></button>
+        </div>
+        <p class="wv-readout" id="wv-focus-info" aria-live="polite">Select a marker to explore a region.</p>
+      </div>
+      <div class="wv-ranking">
+        <h3>Visits by region</h3>
+        <div class="wv-list">
+          <button type="button" data-region="na" aria-pressed="false" class="wv-entry"><span>North America</span><b>—</b><span class="wv-bar" aria-hidden="true"></span></button>
+          <button type="button" data-region="sa" aria-pressed="false" class="wv-entry"><span>South America</span><b>—</b><span class="wv-bar" aria-hidden="true"></span></button>
+          <button type="button" data-region="eu" aria-pressed="false" class="wv-entry"><span>Europe</span><b>—</b><span class="wv-bar" aria-hidden="true"></span></button>
+          <button type="button" data-region="af" aria-pressed="false" class="wv-entry"><span>Africa</span><b>—</b><span class="wv-bar" aria-hidden="true"></span></button>
+          <button type="button" data-region="as" aria-pressed="false" class="wv-entry"><span>Asia</span><b>—</b><span class="wv-bar" aria-hidden="true"></span></button>
+          <button type="button" data-region="oc" aria-pressed="false" class="wv-entry"><span>Oceania</span><b>—</b><span class="wv-bar" aria-hidden="true"></span></button>
+          <button type="button" data-region="other" aria-pressed="false" class="wv-entry"><span>Unknown</span><b>—</b><span class="wv-bar" aria-hidden="true"></span></button>
+        </div>
+      </div>
+    </div>
+    <div class="wv-base">
+      <div>
+        <p role="status" id="wv-status">Visit totals require JavaScript.</p>
+        <p>Regions are estimated from browser time zones. Dates use UTC.</p>
+      </div>
+      <a class="wv-download" href="https://github.com/ChuyangY/PUGYANG/raw/refs/heads/main/analytics/Worldwide-visits.xlsx">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>
+        Daily Excel report
+      </a>
+    </div>
+    <div class="wv-opt" id="wv-opt" hidden>
+      <div>
+        <h3>Would you like to add this visit?</h3>
+        <p id="wv-notice">If you choose to count this visit, your browser sends one request to <a href="https://v2.jasoncameron.dev/abacus/" rel="noopener noreferrer">Abacus</a>. It receives your IP address, standard browser information, the date and an estimated region. The lab saves only totals. This choice applies once.</p>
+        <p id="wv-confirm" role="status"></p>
+      </div>
+      <button type="button" class="button primary" id="wv-share" aria-describedby="wv-notice">Count this visit</button>
+    </div>
+    <details class="wv-details">
+      <summary>How we count visits</summary>
+      <p>Each click on “Count this visit” adds one voluntary visit. Your browser remembers the time for 30 minutes to prevent repeat clicks. We respect Global Privacy Control and Do Not Track.</p>
+      <p>We group visits into six regions using each browser’s time zone. We list unrecognized time zones under Unknown. Each marker represents a region. Travel and device settings can affect these estimates.</p>
+      <p>Tracking began on December 15, 2026. The Excel report includes all periods and refreshes daily. A visit appears in the next export. Map data from <a href="https://www.naturalearthdata.com/" rel="noopener noreferrer">Natural Earth</a>.</p>
+    </details>
+  </div>
+</section><!-- pug-visits:end --></main><dialog class="image-viewer" aria-labelledby="viewer-name">
   <div class="viewer-bar"><span class="label" id="viewer-name"></span>
     <button type="button" class="close-view" aria-label="Close image" autofocus>
       <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none"><path d="M5 5l14 14M19 5 5 19"/></svg>

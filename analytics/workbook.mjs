@@ -34,7 +34,7 @@ function sheet({asOf,days}){
     row(2,[...letters].map((c,i)=>cell(c+2,i?null:'THE PUG website visits by world region',1)).join(''),23),
     row(3,cell('B3','Worldwide visits',2)),
     row(5,cell('B5','As of (UTC)',2)+cell('C5',serial(asOf),5)+cell('E5','GitHub data',10)+cell('G5','Regions are estimates based on browser time zones.',3)),
-    row(6,cell('B6','A visit ends after 30 minutes without a page load. Each period includes today through the time shown above.',3)),
+    row(6,cell('B6','Only voluntary visits count. Repeat clicks within 30 minutes are excluded where browser storage is available.',3)),
     line(7,['Period',...columns,'Visits'],4),...groups,
     row(13,cell('A13','x',12)+cell('B13','Daily visits',2)+cell('C13','Visit counter',10)+cell('E13','The launch day and the latest day cover only part of the day.',3)),
     line(14,['Date (UTC)',...columns,'Visits','Day status'],4),...records
