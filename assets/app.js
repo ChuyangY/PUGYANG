@@ -43,6 +43,7 @@ document.documentElement.classList.add('js');
     const empty = container.querySelector('.empty');
     const count = container.querySelector('[data-count]');
     const status = container.querySelector('.filter-status');
+    const caption = container.querySelector('[data-metrics-caption]');
     let type = 'all';
     const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     const titles = search ? entries.map(row => {
@@ -81,6 +82,7 @@ document.documentElement.classList.add('js');
       });
       if (reset) reset.hidden = !(key || text || type !== 'all');
       if (empty) empty.hidden = visible > 0;
+      if (caption) caption.hidden = !entries.some(e => e.dataset.theme === 'journal' && !e.hidden);
       const noun = count?.dataset.count || (count ? 'honor' : 'item');
       const summary = visible + ' ' + noun + (visible === 1 ? '' : 's');
       if (count) count.textContent = summary;
