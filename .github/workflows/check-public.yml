@@ -32,6 +32,26 @@ jobs:
           with concurrent.futures.ThreadPoolExecutor(3) as pool:
               list(pool.map(check,photos))
           PY
+      - name: Smoke test the counter on a separate test key
+        if: always()
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          const origin='https://chuyangy.github.io';
+          const check=async action=>{
+            const r=await fetch('https://abacus.jasoncameron.dev/'+action+'/chuyangy.github.io/pugyang-integration-check',{headers:{Origin:origin},cache:'no-store',signal:AbortSignal.timeout(12000)});
+            assert.ok(r.ok,'Counter HTTP '+r.status);
+            const cors=r.headers.get('access-control-allow-origin');
+            assert.ok(cors==='*'||cors===origin,'Origin not allowed');
+            const x=await r.json();
+            assert.ok(Number.isSafeInteger(x.value));
+            return x.value;
+          };
+          const v=await check('hit');
+          await new Promise(done=>setTimeout(done,1300));
+          assert.ok(await check('get')>=v);
+          console.log('CORS, increment and read verified on a test counter outside the visit series.');
+          JS
       - name: Check the public pages, map and Excel archive
         if: always()
         run: |
@@ -43,7 +63,7 @@ jobs:
                   return r.read()
           for attempt in range(17):
               try:
-                  if b'id="visits"' in read('index.html') and b'WALLACR3.jpg' in read('people/index.html'): break
+                  if b'visits.js?v=2' in read('index.html') and b'WALLACR3.jpg' in read('people/index.html'): break
               except Exception as e:
                   print(str(e),flush=True)
               time.sleep(12)

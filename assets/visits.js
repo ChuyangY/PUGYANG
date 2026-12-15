@@ -1,4 +1,4 @@
-/* THE PUG. Only explicit check-ins increment a daily region bucket. No unique IDs. */
+/* THE PUG. Each visit increments one daily region bucket. No unique IDs. */
 (() => {
   'use strict';
   const host = 'chuyangy.github.io';
@@ -15,6 +15,11 @@
   const activeFor = 30*60*1000;
   const blocked = navigator.globalPrivacyControl === true || navigator.doNotTrack === '1' ||
       window.doNotTrack === '1' || navigator.msDoNotTrack === '1' || navigator.webdriver === true;
+  const privacyKey = 'pugyang.exclude.visits';
+  function excluded(){
+    if(blocked) return true;
+    try {return localStorage.getItem(privacyKey)==='yes';} catch{return true;}
+  }
   const valid = n => Number.isSafeInteger(n) && n>=0;
   const sum = array => array.reduce((a,b)=>a+b,0);
 
@@ -42,38 +47,26 @@
       return [r.status, await r.json()];
     } finally { clearTimeout(timer); }
   }
-  // A current, explicit click authorizes this single request only.
-  function enableCheckIn(){
-    if(!onSite || blocked || dayOf(Date.now())<launched) return;
-    const box=document.getElementById('wv-opt');
-    const button=document.getElementById('wv-share');
-    const confirm=document.getElementById('wv-confirm');
+  async function count(date,code,hit=false) {
+    const key='pugyang-v1-'+date.replaceAll('-','')+'-'+code;
+    const [status,body]=await request(service+(hit?'hit':'get')+'/'+host+'/'+key,hit);
+    if (!hit && status===404 && body.error==='Key not found') return 0;
+    if (status!==200 || !valid(body.value)) throw Error('Counter unavailable');
+    return body.value;
+  }
+
+  function enter() {
+    if(excluded()) return;
+    const now=Date.now();
     let last=0;
-    try{last=Number(localStorage.getItem(stamp));}catch{}
-    if(Date.now()-last<activeFor) return;
-    box.hidden=false;
-    button.addEventListener('click',async event=>{
-      if(!event.isTrusted || button.disabled || navigator.globalPrivacyControl || navigator.doNotTrack==='1')return;
-      button.disabled=true;
-      try{last=Number(localStorage.getItem(stamp));}catch{}
-      if(Date.now()-last<activeFor){
-        confirm.textContent='A visit was already shared from this browser within the last 30 minutes.';
-        return;
-      }
-      let code='other';
-      try {code=area(Intl.DateTimeFormat().resolvedOptions().timeZone);}catch{}
-      confirm.textContent='Recording this visit…';
-      try{
-        const key='pugyang-v1-'+dayOf(Date.now()).replaceAll('-','')+'-'+code;
-        const [status,result]=await request(service+'hit/'+host+'/'+key,true);
-        if(status!==200 || !valid(result.value) || !result.value) throw Error('Counter unavailable');
-        try {localStorage.setItem(stamp,String(Date.now()));}catch{}
-        button.textContent='Visit counted';
-        confirm.textContent='Thank you. Your visit will appear in the next daily update.';
-      }catch{
-        confirm.textContent='We could not confirm this visit. No automatic retry will be made.';
-      }
-    });
+    try {
+      last=Number(localStorage.getItem(stamp));
+      localStorage.setItem(stamp,String(now));
+    } catch { return; } // Avoid counting page loads as sessions when storage is disabled.
+    if (last>0 && now>=last && now-last<activeFor) return;
+    let region='other';
+    try { region=area(Intl.DateTimeFormat().resolvedOptions().timeZone); } catch {}
+    return count(dayOf(now),region,true).catch(()=>{});
   }
 
   function validArchive(data) {
@@ -84,13 +77,17 @@
   }
 
   async function archive(){
-    const [status,data]=await request(local);
-    if(status===200 && validArchive(data)) return data;
+    for(const url of [local,'https://raw.githubusercontent.com/ChuyangY/PUGYANG/main/analytics/daily.json']){
+      try{
+        const [status,d]=await request(url);
+        if(status===200 && validArchive(d)) return d;
+      }catch{}
+    }
     throw Error('Archive unavailable');
   }
 
   const panel=document.getElementById('visits');
-  async function dashboard() {
+  async function dashboard(entered) {
     const el=id=>panel.querySelector('#wv-'+id);
     const buttons=[...panel.querySelectorAll('[data-days]')];
     const regions=[...panel.querySelectorAll('[data-region]')];
@@ -130,12 +127,12 @@
     }
     try {
       data=await archive();
-      function status(){
+      function status(live){
         const today=data.asOf.slice(0,10)===dayOf(Date.now());
         buttons[0].textContent=today?'Today':'Last day';
-        el('status').textContent='Daily snapshot from '+dateTime(data.asOf)+'.';
+        el('status').textContent=(live?'Updated ':'Daily snapshot from ')+dateTime(data.asOf)+'.';
       }
-      status();
+      status(false);
       show();
       buttons.forEach(b=>b.addEventListener('click',()=>{days=+b.dataset.days;preview=-1;show();}));
       regions.forEach(b=>{
@@ -149,7 +146,29 @@
       panel.addEventListener('keydown',e=>{
         if(e.key==='Escape'){selected=preview=-1;show();}
       });
-
+      if (!onSite || excluded()) return;
+      // Only visitors approaching the dashboard request current regional totals.
+      if ('IntersectionObserver' in window) await new Promise(resolve=>{
+        const observer=new IntersectionObserver(items=>{
+          if(items.some(x=>x.isIntersecting)){observer.disconnect();resolve();}
+        },{rootMargin:'350px'});
+        observer.observe(panel);
+      });
+      await entered;
+      if(excluded()) return;
+      const now=Date.now(), from=Date.parse(data.days.at(-1)[0]);
+      const missing=Math.round((Date.parse(dayOf(now))-from)/dayMs);
+      if (missing<0 || missing>1) return;
+      const rows=data.days.slice(0,-1);
+      for(let i=0;i<=missing;i++) {
+        const date=dayOf(from+i*dayMs);
+        const values=await Promise.all(codes.map(c=>count(date,c)));
+        if(i===0 && values.some((v,j)=>v<data.days.at(-1)[1+j])) return;
+        rows.push([date,...values]);
+      }
+      data={days:rows,asOf:new Date(now).toISOString()};
+      status(true);
+      show();
     } catch{
       if(!data) {
         el('status').textContent='Visit totals are temporarily unavailable. The most recent Excel report is linked here.';
@@ -158,8 +177,37 @@
       }
     }
   }
-  if(!panel) return;
-  panel.querySelector('#wv-status').textContent='Loading visit totals…';
-  dashboard();
-  enableCheckIn();
+  function start(){
+    let entered;
+    if(onSite && !excluded() && dayOf(Date.now())>=launched){
+      entered=navigator.locks?.request ? navigator.locks.request('pugyang-visit',enter).catch(()=>{}) : enter();
+    }
+    if(!panel) return;
+    dashboard(entered);
+    const toggle=panel.querySelector('#wv-privacy');
+    if(!toggle || !onSite) return;
+    if(blocked){
+      toggle.textContent='Counting is off for this browser';
+      toggle.disabled=true;
+      return;
+    }
+    const update=()=>{
+      toggle.textContent=excluded()?'Include future visits from this browser':'Exclude future visits from this browser';
+    };
+    update();
+    toggle.addEventListener('click',()=>{
+      try{
+        if (excluded()) localStorage.removeItem(privacyKey);
+        else localStorage.setItem(privacyKey,'yes');
+        update();
+      }catch{toggle.textContent='Browser storage is disabled. This visit is excluded.'; toggle.disabled=true;}
+    });
+  }
+  if(panel) panel.querySelector('#wv-status').textContent='Loading visit totals…';
+  if (document.visibilityState==='visible') start();
+  else document.addEventListener('visibilitychange',function visible(){
+    if(document.visibilityState!=='visible') return;
+    document.removeEventListener('visibilitychange',visible);
+    start();
+  });
 })();
