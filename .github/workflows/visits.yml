@@ -20,16 +20,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - name: Verify aggregate counter access without recording traffic
-        run: |
-          node --input-type=module <<'JS'
-          const r = await fetch('https://abacus.jasoncameron.dev/get/chuyangy.github.io/pugyang-v1-20261215-na', {signal:AbortSignal.timeout(15000)});
-          const result = await r.json();
-          if (!(r.ok && Number.isSafeInteger(result.value) || r.status === 404 && result.error === 'Key not found')) throw Error('Counter read failed: '+r.status);
-          console.log('Read-only endpoint available.');
-          JS
       - name: Rebuild the visit archive and Excel workbook
-        if: hashFiles('analytics/refresh.mjs') != ''
         run: |
           node analytics/refresh.mjs
           python3 -m zipfile -t analytics/Worldwide-visits.xlsx
@@ -38,6 +29,19 @@ jobs:
           with zipfile.ZipFile('analytics/Worldwide-visits.xlsx') as f:
               for path in f.namelist():
                   ET.fromstring(f.read(path))
+              import json
+              with open("analytics/daily.json") as stream:
+                  days=json.load(stream)['days']
+              sheet=ET.fromstring(f.read("xl/worksheets/sheet1.xml"))
+              def number(ref):
+                  return int(sheet.find(f".//{zone()}c[@r='{ref}']/{zone()}v").text)
+              def zone():
+                  return "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
+              for i,period in enumerate([1,7,30,len(days)]):
+                  assert number("J"+str(8+i))==sum(sum(row[1:]) for row in days[-period:])
+              for i,row in enumerate(days):
+                  assert number("J"+str(15+i)) == sum(row[1:])
+              print("Verified daily and regional visit totals, ZIP integrity and all workbook XML parts.")
           PY
           git add -- analytics/daily.json analytics/Worldwide-visits.xlsx
           if git diff --cached --quiet; then exit 0; fi
