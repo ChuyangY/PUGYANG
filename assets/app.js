@@ -47,7 +47,11 @@ document.documentElement.classList.add('js');
     const current = url.searchParams.get('type');
     let type = controls.find(el => el.dataset.filter === current)?.dataset.filter || 'all';
     const normalize = value => value.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    const titles = entries.map(row => normalize(row.textContent.replace('(opens a new tab)', '')));
+    const titles = search ? entries.map(row => {
+      const record = row.cloneNode(true);
+      record.querySelector('.work-image')?.remove();
+      return normalize(record.textContent.replace('(opens a new tab)', ''));
+    }) : [];
     if (member) {
       member.value = url.searchParams.get('member') || '';
       if (member.selectedIndex < 0) member.value = '';
@@ -139,4 +143,36 @@ document.documentElement.classList.add('js');
   };
   window.addEventListener('hashchange', revealProject);
   window.addEventListener('pageshow', revealProject);
+})();
+
+/* Keep the image itself accessible as a normal link with scripts off. */
+(() => {
+  const viewer = document.querySelector('.image-viewer');
+  if (!viewer || !viewer.showModal) return;
+  const figure = viewer.querySelector('.viewer-figure');
+  const title = viewer.querySelector('.viewer-title');
+  const name = viewer.querySelector('#viewer-name');
+  document.querySelectorAll('.work-image .enlarge').forEach(link => {
+    link.setAttribute('aria-haspopup', 'dialog');
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey || event.button) return;
+      event.preventDefault();
+      const image = link.querySelector('img').cloneNode();
+      image.loading = 'eager';
+      const caption = link.closest('figure').querySelector('figcaption').cloneNode(true);
+      name.textContent = caption.querySelector('.image-category').textContent;
+      caption.querySelector('.image-category').remove();
+      figure.replaceChildren(image, caption);
+      title.textContent = link.dataset.title;
+      viewer.showModal();
+      viewer.scrollTop = 0;
+    });
+  });
+  viewer.querySelector('.close-view').addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => {
+    if (e.target !== viewer) return;
+    const r = viewer.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) viewer.close();
+  });
+  viewer.addEventListener('close', () => figure.replaceChildren());
 })();
