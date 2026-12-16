@@ -121,6 +121,8 @@
 .atlas-branches [data-kind=talk]:before{background:var(--red);box-shadow:0 0 0 3px white,0 0 0 4px #fca8b6}
 .atlas .output{grid-template-columns:minmax(6rem,20%) 1fr;gap:1.24rem;padding:1.05rem 0}
 .atlas .output img{width:100%;aspect-ratio:1.52;object-fit:cover;border-radius:.55rem}
+.atlas .output img.publication-preview{object-fit:contain;border:1px solid var(--edge);background:white;border-radius:.35rem}
+.atlas-credit{display:block;margin:-.34rem 0 1rem;font-size:.82rem;line-height:1.5;color:#415c78;overflow-wrap:anywhere}
 .atlas-citation{display:grid;gap:.29rem}
 .atlas .output-title{font:700 clamp(1.05rem,1.27vw,1.25rem)/1.32 var(--head);letter-spacing:-.025em}
 .atlas .output-type{font-size:.86rem;font-weight:700;color:var(--blue)}

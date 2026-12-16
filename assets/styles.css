@@ -452,8 +452,8 @@ footer nav a:hover,footer nav a[aria-current]{color:white;text-decoration:underl
 .work-figure .enlarge{background:white;border:1px solid var(--edge)}
 .work-figure img{object-fit:contain;aspect-ratio:1.77;padding:.46rem}
 .work-image figcaption{display:none}
-:is(.work-figure,.work-cover) figcaption{display:block;margin-top:.4rem;font-size:.83rem;line-height:1.48;color:#415c78}
-:is(.work-figure,.work-cover) :is(.image-category,.image-description){display:none}
+:is(.work-figure,.work-cover,.work-page) figcaption{display:block;margin-top:.4rem;font-size:.83rem;line-height:1.48;color:#415c78;overflow-wrap:anywhere}
+:is(.work-figure,.work-cover,.work-page) :is(.image-category,.image-description){display:none}
 .image-credit a{text-decoration:underline;text-underline-offset:.16em;text-decoration-color:#93a9bd}
 .image-credit a:hover{color:var(--blue)}
 .expand-mark{position:absolute;bottom:.46rem;right:.46rem;display:grid;place-items:center;background:#00285bdf;color:#fff;width:1.78rem;height:1.78rem;border-radius:50%;opacity:0;transition:opacity .16s}
@@ -479,6 +479,7 @@ body:has(.image-viewer[open]){overflow:hidden}
 .close-view{display:grid;place-items:center;min-width:2.65rem;min-height:2.65rem;border-radius:50%;background:var(--pale);color:var(--ink)}
 .close-view:hover{color:#fff;background:var(--blue)}
 .viewer-figure img{width:100%;object-fit:contain;max-height:54vh;max-height:54dvh;border-radius:5px}
+.viewer-figure .page-excerpt{display:none}
 .viewer-figure figcaption{font-size:1rem;margin-top:1rem;line-height:1.48}
 .viewer-figure .image-credit{font-size:.88rem;display:block;margin-top:.35rem;color:#48617a}
 .viewer-title{margin-top:1rem;border-top:1px solid var(--edge);padding-top:.9rem;font-size:.98rem;line-height:1.5;font-weight:700}
@@ -1108,6 +1109,13 @@ html{scroll-padding-top:6.25rem}
 .news-item .work-image .enlarge{display:grid;place-items:center;aspect-ratio:16/9}
 .news-item .work-image img{width:100%;height:100%;aspect-ratio:auto;min-height:0}
 .news-item :is(.work-figure,[data-slot="book-cover"]:not(.work-art)) img{object-fit:contain}
+/* Keep publisher material intact, including bylines and the edges of covers. */
+.work-image.work-page .enlarge{background:white;border:1px solid var(--edge);aspect-ratio:auto;padding:.52rem 0}
+.work-image.work-page img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain}
+.work-image.work-cover .enlarge{display:grid;place-items:center;aspect-ratio:auto;padding:1rem;background:var(--pale);border:1px solid var(--edge)}
+.work-image.work-cover img{width:auto;max-width:100%;height:auto;max-height:clamp(11rem,17vw,15rem);aspect-ratio:auto;object-fit:contain;box-shadow:0 3px 9px #00285b30}
+.viewer-figure img.book-jacket{display:block;width:auto;height:auto;max-width:100%;margin-inline:auto}
+@media(hover:none){.work-page .expand-mark{display:none}}
 #calendar{margin-top:clamp(3rem,5vw,5rem);border-top:1px solid var(--edge);padding-top:clamp(2.5rem,4vw,4rem)}
 .calendar-grid{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:clamp(1.75rem,5vw,5rem)}
 .campus-source{margin-top:.85rem;line-height:1.4}
