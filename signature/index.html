@@ -80,17 +80,85 @@ footer{border-top:1px solid var(--line);border-bottom:none;color:var(--muted);fl
 @media(max-width:540px){.pair{grid-template-columns:minmax(0,1fr)}main{padding:1.55rem 0}header{padding:1.1rem 0}.preview{margin-inline:-2vw}.panel{padding:14px 11px}.paper{padding:18px 11px}.segment label{padding:.45rem .67rem}h2{font-size:1.18rem}.actions{gap:.96rem 1.1rem}.actions .primary{width:100%}footer{gap:.62rem}.lead{font-size:.98rem}}
 @media(forced-colors:active){.segment input:checked+label{outline:2px solid Highlight;text-decoration:underline}}
 @media print{header,footer,.editor,.kicker,h1,.lead,.panel>.bar,.logo-options,.actions,.guide,.note,#notice{display:none}main,.grid,.preview,.panel,.paper{display:block;border:none;box-shadow:none;position:static;margin:0;padding:0;background:white}}
+
+/* Section outline */
+.section-dock[hidden],.section-dock [hidden]{display:none!important}
+.section-dock{
+ position:fixed;z-index:9;right:clamp(.5rem,1.1vw,2.1rem);top:52%;
+ transform:translateY(-50%);width:2.45rem;display:flex;flex-direction:column;
+ align-items:stretch;border:1px solid #d2deec;background:#fff;color:#00285b;
+ border-radius:1.45rem;box-shadow:0 3px 17px #001e4f21;font:700 .87rem/1.3 "DM Sans",DM,Arial,sans-serif;
+ padding:.22rem;max-height:76vh
+}
+.section-dock button,.section-dock a{
+ display:flex;align-items:center;justify-content:center;gap:.7rem;font:inherit;letter-spacing:normal;
+ color:inherit;border:0;background:none;cursor:pointer;padding:0;margin:0;text-decoration:none;box-shadow:none
+}
+.section-dock :is(button,a):focus-visible{outline:2px solid #03539e;outline-offset:1px}
+.section-dock .dock-toggle{min-height:2rem;flex-shrink:0;border-radius:2rem;background:#00285b;color:white}
+.section-dock .dock-toggle svg{flex:none;display:block}
+.section-dock .dock-toggle span{display:none}
+.section-dock .dock-toggle:hover{background:#03539e}
+.section-dock #dock-links{display:grid;position:relative;margin:.38rem 0}
+.section-dock #dock-links::before{content:'';width:1px;position:absolute;top:.8rem;bottom:.8rem;left:50%;background:#c8d9ea}
+.section-dock a{position:relative;min-height:clamp(1.55rem,3.4vh,2.1rem)}
+.section-dock a i{display:block;flex:none;width:8px;height:8px;border-radius:50%;background:#9eb6cd;box-shadow:0 0 0 3px white}
+.section-dock a[aria-current] i{background:#d61e2f;box-shadow:0 0 0 3px white,0 0 0 4.5px #d61e2f}
+.section-dock a:hover i{background:#03539e}
+.section-dock:not(.expanded) a span{position:absolute;right:calc(100% + .9rem);white-space:nowrap;pointer-events:none;opacity:0;transform:translateX(.3rem);transition:.18s;color:white;background:#00285b;border-radius:.42rem;padding:.54rem .85rem;box-shadow:0 4px 15px #00285b15}
+.section-dock:not(.expanded) a:is(:hover,:focus-visible) span{opacity:1;transform:none}
+.section-dock .dock-current{color:#03539e;writing-mode:vertical-rl;max-height:10.5rem;min-height:4.6rem;overflow:hidden;white-space:nowrap;letter-spacing:.01em;font-size:.79rem;padding:.15rem 0 .72rem}
+.section-dock.expanded{width:min(15.5rem,90vw);padding:.55rem;border-radius:1.1rem;overflow-y:auto}
+.section-dock.expanded .dock-toggle{background:none;color:#00285b;justify-content:flex-start;padding:.2rem .6rem;border-radius:.5rem}
+.section-dock.expanded .dock-toggle span{display:inline}
+.section-dock.expanded .dock-toggle:after{content:'×';margin-left:auto;font-size:1.3rem;font-weight:400}
+.section-dock.expanded .dock-current,.section-dock.expanded #dock-links:before{display:none}
+.section-dock.expanded #dock-links{margin:0}
+.section-dock.expanded a{min-height:2.5rem;padding:.52rem .7rem;justify-content:space-between;border-radius:.5rem}
+.section-dock.expanded a:is(:hover,[aria-current]){color:#03539e;background:#eaf3ff}
+.section-dock.expanded a i{margin-right:.3rem}
+@media(max-width:840px),(max-height:600px){
+ .section-dock{top:auto;bottom:max(.75rem,env(safe-area-inset-bottom));right:.8rem;transform:none;width:auto}
+ .section-dock:not(.expanded){flex-direction:row;align-items:center}
+ .section-dock:not(.expanded) #dock-links{display:none}
+ .section-dock:not(.expanded) .dock-toggle{width:2.25rem;height:2.25rem}
+ .section-dock .dock-current{min-height:2.25rem;writing-mode:horizontal-tb;padding:0 .64rem 0 .46rem;max-width:56vw}
+ .section-dock.expanded{max-height:70dvh}
+ footer{padding-bottom:4.7rem}
+}
+.section-dock.expanded .dock-toggle .dock-position{display:none}
+@media(max-width:600px){
+ html{scroll-padding-bottom:3.5rem}
+ .section-dock:not(.expanded){
+   inset:auto 0 0 0;border-radius:0;border-width:1px 0 0;justify-content:space-between;
+   padding:.22rem 1rem calc(.22rem + env(safe-area-inset-bottom));box-shadow:0 -3px 14px #001e4f10
+ }
+ .section-dock:not(.expanded) .dock-toggle{width:auto;gap:.52rem;padding:0 .74rem;font-size:.8rem}
+ .section-dock:not(.expanded) .dock-toggle .dock-position{display:inline;font-variant-numeric:tabular-nums}
+ .section-dock .dock-current{max-width:67vw;font-size:.85rem;padding:0}
+ .section-dock .dock-current:after{content:'';width:.5rem;height:.5rem;border-right:2px solid;border-top:2px solid;transform:translateY(.15rem) rotate(-45deg)}
+}
+@media print{.section-dock{display:none!important}}
+
 </style>
 </head>
 <body>
 <header><a href="https://chuyangy.github.io/PUGYANG/" aria-label="THE PUG home"><picture><source media="(prefers-reduced-motion:reduce)" srcset="../assets/lab-standard.svg"><img width="202" style="height:auto" src="../assets/lab-motion.svg" alt="THE PUG"></picture></a>
 <a href="https://chuyangy.github.io/PUGYANG/people/">Meet the team ↗</a></header>
-<main>
+<nav class="section-dock" aria-label="On this page" hidden>
+      <button type="button" class="dock-toggle" aria-label="Show page sections" aria-expanded="false" aria-controls="dock-links">
+        <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5M7 10.5h7"/></svg>
+        <span>On this page</span>
+      </button>
+      <div id="dock-links"><a href="#main"><span>Overview</span><i aria-hidden="true"></i></a><a href="#details"><span>Your details</span><i aria-hidden="true"></i></a><a href="#roles-extra"><span>Roles and service</span><i aria-hidden="true"></i></a><a href="#contact-info"><span>Contact info</span><i aria-hidden="true"></i></a><a href="#preview"><span>Preview</span><i aria-hidden="true"></i></a><a href="#usage"><span>Instructions</span><i aria-hidden="true"></i></a></div>
+      <button type="button" class="dock-current" aria-label="Show page sections" aria-expanded="false" aria-controls="dock-links">Overview</button>
+    </nav>
+<main id="main">
 <p class="kicker">Member tools</p>
 <h1>Email signature</h1>
 <p class="lead">Put your university or professional role first. Add your role at THE PUG below it.</p>
 <div class="grid">
-<section class="editor" aria-labelledby="edit-title">
+<section id="details" class="editor" aria-labelledby="edit-title">
   <div class="bar"><h2 id="edit-title">Your details</h2><a href="#preview" class="jump">See preview ↓</a><button type="button" id="clear">Clear all</button></div>
   <div class="fields">
     <div class="pair">
@@ -114,7 +182,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;color:var(--muted);fl
         <label>Service link <span>(optional)</span><input id="serviceURL" value="" type="url" maxlength="600" placeholder="https://…" autocomplete="off"></label>
       </div>
     </details>
-    <details><summary>Phone numbers and mailing address</summary>
+    <details id="contact-info"><summary>Phone numbers and mailing address</summary>
       <div class="fields">
         <div class="pair">
           <label>Office phone<input id="office" value="" type="tel" autocomplete="off" maxlength="33" placeholder="Office number"></label>
@@ -151,7 +219,7 @@ footer{border-top:1px solid var(--line);border-bottom:none;color:var(--muted);fl
     <p id="notice" role="status"></p>
     <p id="message" class="note">The full version includes all the details you enter.</p>
   </div>
-  <details class="guide"><summary>How to use your signature</summary>
+  <details id="usage" class="guide"><summary>How to use your signature</summary>
     <p>Select a version and click <strong>Copy signature</strong>. Paste it into your email app’s signature editor with formatting intact. Save the full version for new messages and the shorter version for replies.</p>
     <p>Send yourself a test message. If your email app blocks animation, choose the still PNG. If the image is missing, download the logo and insert it at 96 pixels wide.</p>
     <p><strong>Save HTML</strong> creates a file containing only the selected signature. Open that file in a browser, select everything and copy it into your email app. The logo loads from THE PUG’s public website.</p>
@@ -320,6 +388,124 @@ get('clear').addEventListener('click',()=>{
   notice.textContent='Details cleared. ';notice.append(undo);
 });
 render();
+
+
+// A compact outline of the current page. The anchors remain ordinary fragment links.
+(() => {
+  'use strict';
+  const dock = document.querySelector('.section-dock');
+  if (!dock) return;
+  const toggles = [...dock.querySelectorAll('button')];
+  const label = dock.querySelector('.dock-current');
+  const items = [...dock.querySelectorAll('a')].map(link=>({
+    link, target:document.getElementById(link.hash.slice(1)), title:link.textContent.trim()
+  })).filter(i=>i.target);
+  if (items.length<2) return;
+  const mobile = matchMedia('(max-width: 840px), (max-height: 600px)');
+  let expanded=false, queued=false, selected=null, preferred='';
+  const position=document.createElement('span');
+  position.className='dock-position';
+  position.setAttribute('aria-hidden','true');
+  toggles[0].append(position);
+  dock.hidden=false;
+  function expand(open) {
+    expanded = open;
+    dock.classList.toggle('expanded',open);
+    for(const b of toggles) {
+      b.setAttribute('aria-expanded', String(open));
+      b.setAttribute('aria-label',(open?'Hide':'Show')+' page sections'+(selected?', current section '+selected.title:''));
+    }
+  }
+  function sync() {
+    queued=false;
+    const header = document.querySelector('.site-header');
+    const top = header ? header.getBoundingClientRect().height : 0;
+    const line = top+Math.min(125,innerHeight*.16);
+    const visible=[];
+    for(const item of items) {
+      const rect = item.target.getBoundingClientRect();
+      const on = !!(rect.width && rect.height);
+      item.link.hidden = !on;
+      if (on) visible.push({item,top:rect.top,bottom:rect.bottom});
+    }
+    if (!visible.length) return;
+    const atEnd = scrollY>5 && scrollY+innerHeight>=document.documentElement.scrollHeight-3;
+    let active=visible[0];
+    // The calendar and news share a row on wide screens. Respect the requested column.
+    for(const v of visible) {
+      if (v.top<=line && v.top>active.top+2) active=v;
+    }
+    if (atEnd) active=visible.at(-1);
+    const wanted=visible.find(v=>v.item.link.hash===preferred);
+    if (wanted && (Math.abs(active.top-wanted.top)<4 ||
+         (atEnd && wanted.top>=0 && wanted.top<innerHeight))) active=wanted;
+    if (scrollY<8 && !wanted) active=visible[0];
+    const where = (visible.indexOf(active)+1)+' / '+visible.length;
+    if (position.textContent!==where) position.textContent=where;
+    if (selected!==active.item) {
+      selected=active.item;
+      for(const item of items) {
+        if (item===selected) item.link.setAttribute('aria-current','location');
+        else item.link.removeAttribute('aria-current');
+      }
+      label.textContent=selected.title;
+      expand(expanded);
+    }
+  }
+  function queue() {
+    if (!queued) {queued=true;requestAnimationFrame(sync);}
+  }
+  for(const b of toggles) b.addEventListener('click',()=>{
+    if (b===label) toggles[0].focus({preventScroll:true});
+    expand(!expanded);
+  });
+  for (const {link,target} of items) {
+    link.addEventListener('click', event=>{
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      preferred=link.hash;
+      expand(false);
+      if (target.tagName==='DETAILS') target.open=true;
+      if (/^https?:$/.test(location.protocol) && location.hash!==link.hash)
+        history.pushState(null,'',link.hash);
+      if (!target.hasAttribute('tabindex')) target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      const motion=matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('still');
+      target.scrollIntoView({block:'start',behavior:motion?'instant':'smooth'});
+      queue();
+    });
+  }
+  dock.addEventListener('keydown',event=>{
+    if(event.key==='Escape') {expand(false);toggles[0].focus({preventScroll:true});}
+  });
+  document.addEventListener('pointerdown',event=>{
+    if (!dock.contains(event.target)) {
+      const focus=event.target.closest('#calendar,.home-feed,.preview,.editor,.join-grid section');
+      if (focus) preferred=focus.id?'#'+focus.id:'#lab-news';
+      if (expanded) expand(false);
+      queue();
+    }
+  });
+  document.addEventListener('focusin',event=>{
+    if(!dock.contains(event.target)) {
+      if (expanded) expand(false);
+      if (event.target.closest('#calendar')) preferred='#calendar';
+      if (event.target.closest('.home-feed')) preferred='#lab-news';
+      if (event.target.closest('.preview')) preferred='#preview';
+      if (event.target.closest('.editor')) preferred='#details';
+      queue();
+    }
+  });
+  mobile.addEventListener('change',()=>{expand(false);queue();});
+  window.addEventListener('hashchange',()=>{preferred=location.hash;queue();});
+  document.addEventListener('lab-sections',queue);
+  window.addEventListener('scroll',queue,{passive:true});
+  window.addEventListener('resize',queue);
+  window.addEventListener('load',queue);
+  if (window.ResizeObserver) new ResizeObserver(queue).observe(document.body);
+  preferred=location.hash;
+  sync();
+})();
 
 </script>
 </body>
