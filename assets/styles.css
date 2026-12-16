@@ -442,6 +442,24 @@ footer nav a:hover,footer nav a[aria-current]{color:white;text-decoration:underl
   .person:not(#chuyang-yang) .member-portrait{width:5rem}
 }
 
+/* Give full student biographies a readable line length beside the portrait. */
+#students .person:has(.member-portrait):has(.bio + .bio){
+  grid-column:1/-1;flex-direction:row;gap:clamp(1.5rem,4vw,4rem);
+  padding-bottom:2.25rem;border-bottom:1px solid var(--edge)
+}
+#students .person:has(.bio + .bio) .member-portrait{width:clamp(10rem,20vw,16rem)}
+@media(max-width:740px){
+  #students .person:has(.member-portrait):has(.bio + .bio){
+    display:grid;grid-template-columns:clamp(5rem,24vw,8rem) minmax(0,1fr);
+    gap:0 1rem;align-items:start
+  }
+  #students .person:has(.bio + .bio) .member-portrait{grid-row:1/3;width:100%}
+  #students .person:has(.member-portrait):has(.bio + .bio) .member-details{display:contents}
+  #students .person:has(.member-portrait):has(.bio + .bio) .label{align-self:end}
+  #students .person:has(.member-portrait):has(.bio + .bio) :is(.bio,.chair,.place,.person-links){grid-column:1/-1}
+  #students .member-portrait + .member-details h3 + .bio{margin-top:1.1rem}
+}
+
 /* Archive images and full-size views. Each picture belongs to its own record. */
 .work-image{min-width:0;align-self:start;margin:0}
 .work-image .enlarge{display:block;position:relative;background:#e9f0f8;border-radius:7px;overflow:hidden;cursor:zoom-in}
