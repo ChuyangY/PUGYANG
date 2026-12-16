@@ -102,7 +102,7 @@
       const start=data.days[days?Math.max(0,data.days.length-days):0][0];
       el('label').textContent=i<0?(days===1?'Report date':'From'):names[i];
       el('selected').textContent=i<0?new Date(start).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'}):format(values[i])+(values[i]===1?' visit':' visits');
-      el('focus-info').textContent=i<0?(total?'Select a marker to explore a region.':'No visits recorded for this period.') :
+      el('focus-info').textContent=i<0?(total?'Choose a region to see its share of visits.':'No visits recorded for this period.') :
         names[i]+' · '+format(values[i])+(values[i]===1?' visit':' visits')+(total?' · '+(100*values[i]/total).toLocaleString('en-US',{maximumFractionDigits:1})+'% of visits':'');
     }
     function show(){
@@ -134,6 +134,9 @@
       }
       status(false);
       show();
+      // Keep the report, methodology and privacy settings usable without live data.
+      panel.querySelector('.wv-period').hidden=false;
+      panel.querySelector('.wv-layout').hidden=false;
       buttons.forEach(b=>b.addEventListener('click',()=>{days=+b.dataset.days;preview=-1;show();}));
       regions.forEach(b=>{
         const i=codes.indexOf(b.dataset.region);
@@ -186,6 +189,7 @@
     dashboard(entered);
     const toggle=panel.querySelector('#wv-privacy');
     if(!toggle || !onSite) return;
+    toggle.hidden=false;
     if(blocked){
       toggle.textContent='Counting is off for this browser';
       toggle.disabled=true;

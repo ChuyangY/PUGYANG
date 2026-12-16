@@ -2,15 +2,43 @@ document.documentElement.classList.add('js');
 /* Progressive enhancement: all pages and their content also work without JS. */
 (() => {
   'use strict';
+  // Also support filling in the placeholders in a standalone HTML export.
+  for (const item of document.querySelectorAll('.profile-links [data-profile]')) {
+    const value = item.dataset.profile.trim();
+    if (!value || value.startsWith('[INSERT_')) continue;
+    if (item.textContent.trim() === 'Contact Dr. Yang' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value)) {
+      item.href = 'mailto:' + value;
+      item.lastChild.textContent = 'Email';
+    } else {
+      try {
+        const url = new URL(value);
+        if (url.protocol !== 'https:') continue;
+        item.href = url.href;
+      } catch { continue; }
+    }
+    item.hidden = false;
+  }
   const toggle = document.querySelector('.nav-toggle');
   const nav = document.querySelector('#site-nav');
+  const groups = [...document.querySelectorAll('#site-nav details')];
+  const closeGroups = except => groups.forEach(group => {
+    if (group !== except) group.open = false;
+  });
   function closeNavigation() {
+    closeGroups();
     if (!toggle || !nav) return;
     toggle.setAttribute('aria-expanded', 'false');
     toggle.setAttribute('aria-label', 'Open navigation');
     nav.classList.remove('is-open');
   }
   if (toggle && nav) {
+    groups.forEach(group => group.addEventListener('toggle', () => {
+      if (group.open) closeGroups(group);
+    }));
+    document.addEventListener('focusin', event => {
+      if (!event.target.closest('.site-header')) closeNavigation();
+      else closeGroups(event.target.closest('details'));
+    });
     toggle.addEventListener('click', () => {
       const expanded = toggle.getAttribute('aria-expanded') !== 'true';
       toggle.setAttribute('aria-expanded', String(expanded));
@@ -21,17 +49,28 @@ document.documentElement.classList.add('js');
       if (event.target.closest('a')) closeNavigation();
     });
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      if (event.key !== 'Escape') return;
+      const open = groups.find(group => group.open);
+      if (open) {
+        open.open = false;
+        open.querySelector('summary').focus();
+      } else if (toggle.getAttribute('aria-expanded') === 'true') {
         closeNavigation();
         toggle.focus();
       }
     });
     document.addEventListener('click', event => {
       if (!event.target.closest('.site-header')) closeNavigation();
+      else closeGroups(event.target.closest('details'));
     });
     window.matchMedia('(min-width: 961px)').addEventListener('change', event => {
       if (event.matches) closeNavigation();
     });
+  }
+  // Retain incoming links to the former homepage dashboard.
+  if (document.body.classList.contains('page-home') && location.hash === '#visits') {
+    location.replace(new URL('visits/', document.baseURI));
+    return;
   }
   const pageSize = 10;
   const writeURL = (url, push=false) => {
@@ -241,20 +280,22 @@ document.documentElement.classList.add('js');
 })();
 
 (() => {
-  'use strict';
-  const plot = document.querySelector('.plot');
-  if (plot) {
-    const controls = plot.querySelectorAll('[data-coverage]');
-    controls.forEach(control => control.addEventListener('click', () => {
-      controls.forEach(button => button.setAttribute('aria-pressed', String(control === button)));
-      plot.querySelector('[data-target]').textContent = control.dataset.coverage + '% target coverage.';
-      for (const kind of ['nominal','degraded']) {
-        const value = control.dataset[kind];
-        plot.querySelector('#' + kind).setAttribute('r', Number(value) * Number(plot.dataset.scale));
-        plot.querySelector('[data-' + kind + '-value]').textContent = value + ' km';
-      }
-    }));
-  }
+  const plot = document.querySelector('#spotlight .plot');
+  if (!plot) return;
+  const controls = plot.querySelectorAll('[data-coverage]');
+  const scale = Number(plot.dataset.scale);
+  controls.forEach(control => control.addEventListener('click', () => {
+    if (control.getAttribute('aria-pressed') === 'true') return;
+    controls.forEach(button => button.setAttribute('aria-pressed', String(control === button)));
+    plot.querySelector('[data-target]').textContent = control.dataset.coverage + '% target coverage.';
+    for (const kind of ['nominal', 'degraded']) {
+      const value = control.dataset[kind];
+      plot.querySelector('#' + kind).setAttribute('r', Number(value) * scale);
+      plot.querySelector('[data-' + kind + '-value]').textContent = value + ' km';
+    }
+  }));
+  plot.querySelectorAll('[data-static-coverage]').forEach(el => el.hidden = true);
+  plot.querySelector('.coverage-options').hidden = false;
 })();
 
 /* Keep the image itself accessible as a normal link with scripts off. */
@@ -271,10 +312,12 @@ document.documentElement.classList.add('js');
       event.preventDefault();
       const image = link.querySelector('img').cloneNode();
       image.loading = 'eager';
-      const caption = link.closest('figure').querySelector('figcaption').cloneNode(true);
-      name.textContent = caption.querySelector('.image-category').textContent;
-      caption.querySelector('.image-category').remove();
-      figure.replaceChildren(image, caption);
+      const caption = link.closest('figure').querySelector('figcaption')?.cloneNode(true);
+      const category = caption?.querySelector('.image-category');
+      name.textContent = category?.textContent || 'Illustration';
+      category?.remove();
+      figure.replaceChildren(image);
+      if (caption) figure.append(caption);
       title.textContent = link.dataset.title;
       viewer.showModal();
       viewer.scrollTop = 0;
@@ -337,7 +380,7 @@ document.documentElement.classList.add('js');
   const opening = scene.querySelector('.opening');
   const pinGroup = scene.querySelector('.pins');
   const focus = element => element.focus({preventScroll:true});
-  const narrow = matchMedia('(max-width: 760px)');
+  const narrow = matchMedia('(max-width: 767px)');
   function select(index, step = null) {
     const prev = active;
     active = index;
@@ -513,7 +556,7 @@ document.documentElement.classList.add('js');
     if (!visible.length) return;
     const atEnd = scrollY>5 && scrollY+innerHeight>=document.documentElement.scrollHeight-3;
     let active=visible[0];
-    // The calendar and news share a row on wide screens. Respect the requested column.
+    // Keep the requested subsection active when two targets share a row.
     for(const v of visible) {
       if (v.top<=line && v.top>active.top+2) active=v;
     }
