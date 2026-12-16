@@ -1055,7 +1055,7 @@ html{scroll-padding-top:6.25rem}
 .study-record{display:grid;grid-template-columns:22% minmax(0,1fr) minmax(17.5rem,30%);align-items:start;gap:3%;
   padding:clamp(2rem,3.4vw,3.5rem) 0;border-top:1px solid var(--edge);scroll-margin-top:1.2rem}
 .study-record:target{background:linear-gradient(105deg,var(--pale),#fff 75%);padding-inline:1.2rem;box-shadow:-4px 0 var(--red)}
-.study-record .work-image img{aspect-ratio:1.28;object-fit:cover}
+.study-record .work-image img{aspect-ratio:1.28}
 .study-copy{min-width:0}
 .study-copy h2{font-size:clamp(1.38rem,2vw,1.95rem);line-height:1.24;letter-spacing:-.028em}
 .study-copy p{margin-top:.92rem}
