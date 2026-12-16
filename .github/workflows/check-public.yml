@@ -63,17 +63,23 @@ jobs:
                   return r.read()
           for attempt in range(17):
               try:
-                  if b'visits.js?v=2' in read('index.html') and b'WALLACR3.jpg' in read('people/index.html'): break
+                  if all(read(path)==pathlib.Path(path).read_bytes()
+                         for path in ('index.html','visits/index.html','people/index.html')): break
               except Exception as e:
                   print(str(e),flush=True)
               time.sleep(12)
           else: raise RuntimeError('Pages release has not propagated')
-          for path in ['index.html','people/index.html','research/index.html','publications/index.html','news/index.html','awards/index.html','join/index.html','assets/visits.js','assets/visits.css','assets/visits-world.svg','assets/advisors.css']:
+          home=read('index.html')
+          dashboard=read('visits/index.html')
+          assert b'href="visits/"' in home and b'id="visits"' not in home
+          assert b'id="visits"' in dashboard and b'id="wv-privacy"' in dashboard
+          assert b'Worldwide-visits.xlsx' in dashboard and b'WALLACR3.jpg' in read('people/index.html')
+          for path in ['index.html','visits/index.html','projects/index.html','people/index.html','research/index.html','publications/index.html','news/index.html','awards/index.html','join/index.html','assets/styles.css','assets/app.js','assets/visits.js','assets/visits.css','assets/visits-world.svg','assets/advisors.css']:
               content=read(path)
               assert content==pathlib.Path(path).read_bytes(),path
               print(path,len(content),flush=True)
           assert len(json.loads(read("analytics/daily.json"))["days"])>0
           with zipfile.ZipFile(io.BytesIO(read("analytics/Worldwide-visits.xlsx"))) as workbook:
               assert workbook.testzip() is None
-          print("Verified public dashboard, seven main pages and data exports")
+          print("Verified public dashboard, nine pages and data exports")
           PY
