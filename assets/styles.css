@@ -1399,9 +1399,14 @@ html{scroll-padding-top:6.25rem}
 .profile-links h2{font-size:1rem;color:#d5e6fb;letter-spacing:.02em;padding:.5rem 0}
 .profile-links a:hover,.fine a:hover{text-decoration:underline;text-underline-offset:.28em}
 .profile-links svg{flex:none}
+.footer-connect{display:flex;align-items:flex-start;flex-wrap:wrap;gap:1.25rem clamp(1rem,2.5vw,2.5rem)}
+.footer-qr{display:grid;justify-items:center;font-size:.875rem;color:#dce9f9}
+.footer-qr img{border-radius:.5rem}
+.footer-qr>span{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:.22em}
+.footer-qr:hover>span{color:white;text-decoration-color:var(--signal)}
 .fine{align-items:center}
 .fine a{color:#dce9f9;text-decoration:underline;text-underline-offset:.22em}
-@media(max-width:1080px){
+@media(max-width:1190px){
  .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
  .footer-grid nav{grid-column:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 1rem}
 }
